@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnus - Slider</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f6fa;
+        }
+
+        h1 {
+            color: #194d3f;
+        }
+
+        .slider-container {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-width: 800px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #194d3f;
+            cursor: pointer;
+        }
+
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #194d3f;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Slider</h1>
+    <p>Move the slider to change its value.</p>
+
+    <div class="slider-container">
+
+        <h2>Interactive Slider</h2>
+
+        <input type="range" id="mySlider"
+               min="0" max="100" value="50">
+
+        <p>Selected Value:
+            <span class="value" id="sliderValue">50</span>
+        </p>
+
+    </div>
+
+    <br><br>
+    <a href="/more">Back to More Options</a>
+
+    <script>
+        const slider = document.getElementById("mySlider");
+        const output = document.getElementById("sliderValue");
+
+        slider.addEventListener("input", function() {
+            output.textContent = slider.value;
+        });
+    </script>
+
+</body>
+</html>

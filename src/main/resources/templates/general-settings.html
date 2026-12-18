@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{general.page.title}">General Settings - Magnus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f3f4fb;
+            color: #1e293b;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #355C8A;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: white;
+            margin: 15px 0 65px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 17px 18px;
+            margin-bottom: 12px;
+            border-radius: 9px;
+            font-size: 20px;
+            transition: 0.2s ease;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            padding: 35px 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 38px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .admin {
+            background: white;
+            padding: 14px 20px;
+            border-radius: 9px;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .card h2 {
+            color: #172554;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            min-height: 54px;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            background: white;
+            color: #1e293b;
+            font-size: 18px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 17px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-row strong {
+            display: block;
+            font-size: 18px;
+            color: #1e293b;
+        }
+
+        .toggle-row p {
+            color: #64748b;
+            margin-top: 6px;
+            font-size: 16px;
+        }
+
+        .toggle-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 17px;
+            margin-top: 22px;
+            transition: 0.2s ease;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            margin-left: 8px;
+        }
+
+        .secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .success {
+            color: #15803d;
+            background: #dcfce7;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        body.compact .main {
+            padding: 22px;
+        }
+
+        body.compact .card {
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        body.compact .form-grid {
+            gap: 12px;
+        }
+
+        body.compact .toggle-row {
+            padding: 10px 0;
+        }
+
+        body.compact .description {
+            margin-bottom: 14px;
+        }
+
+        body.compact .menu a {
+            padding: 11px;
+            margin-bottom: 7px;
+        }
+
+        body.compact input[type="text"],
+        body.compact select {
+            min-height: 42px;
+            padding: 9px;
+        }
+
+        .sidebar-logout button {
+            width: 100%;
+            background: #dc2626;
+            color: white;
+            margin-top: 25px;
+        }
+
+        .sidebar-logout button:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 230px;
+            }
+
+            .main {
+                margin-left: 230px;
+                width: calc(100% - 230px);
+                padding: 25px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                height: auto;
+            }
+
+            .logo {
+                margin: 10px 0 25px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .topbar h1 {
+                font-size: 30px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card h2 {
+                font-size: 23px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">MAGNUS</div>
+
+        <nav class="menu">
+            <a th:href="@{/}" th:text="#{nav.dashboard}">🏠 Dashboard</a>
+            <a th:href="@{/employees}" th:text="#{nav.employee}">👥 Employees</a>
+            <a th:href="@{/more}" th:text="#{nav.more}">📁 More Options</a>
+            <a th:href="@{/settings}" class="active" th:text="#{nav.settings}">⚙️ Settings</a>
+        </nav>
+
+        <form class="sidebar-logout" th:action="@{/logout}" method="post">
+            <button type="submit" th:text="#{general.logout}">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1 th:text="#{general.page.heading}">General Settings</h1>
+
+            <div class="admin"
+                 th:text="'👤 ' + ${currentUserName}">
+                👤 Administrator
+            </div>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success"
+             th:if="${successMessage != null}"
+             th:text="${successMessage}">
+            Settings saved successfully!
+        </div>
+
+        <!-- SETTINGS FORM -->
+        <form id="settingsForm"
+              th:action="@{/settings/general/save}"
+              th:object="${settings}"
+              method="post">
+
+            <!-- APPLICATION PREFERENCES -->
+            <section class="card">
+
+                <h2 th:text="#{general.application.preferences}">
+                    Application Preferences
+                </h2>
+
+                <p class="description"
+                   th:text="#{general.application.description}">
+                    Customize your Magnus application preferences.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="appName"
+                               th:text="#{general.application.name}">
+                            Application Name
+                        </label>
+
+                        <input type="text"
+                               id="appName"
+                               th:field="*{appName}"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label for="language"
+                               th:text="#{general.language}">
+                            Language
+                        </label>
+
+                        <select id="language" th:field="*{language}">
+                            <option value="English">English</option>
+                            <option value="Hindi">हिन्दी</option>
+                            <option value="Telugu">తెలుగు</option>
+                            <option value="Urdu">اردو</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="dateFormat"
+                               th:text="#{general.date.format}">
+                            Date Format
+                        </label>
+
+                        <select id="dateFormat" th:field="*{dateFormat}">
+                            <option value="DD-MM-YYYY">DD-MM-YYYY</option>
+                            <option value="MM-DD-YYYY">MM-DD-YYYY</option>
+                            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="timeFormat"
+                               th:text="#{general.time.format}">
+                            Time Format
+                        </label>
+
+                        <select id="timeFormat" th:field="*{timeFormat}">
+                            <option value="12-hour">12 Hour</option>
+                            <option value="24-hour">24 Hour</option>
+                        </select>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- NOTIFICATION PREFERENCES -->
+            <section class="card">
+
+                <h2 th:text="#{general.notification.preferences}">
+                    Notification Preferences
+                </h2>
+
+                <p class="description"
+                   th:text="#{general.notification.description}">
+                    Choose which notifications you want to receive.
+                </p>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong th:text="#{general.email.notifications}">
+                            Email Notifications
+                        </strong>
+                        <p th:text="#{general.email.description}">
+                            Receive updates through email.
+                        </p>
+                    </div>
+
+                    <input type="checkbox"
+                           id="emailNotifications"
+                           th:field="*{emailNotifications}">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong th:text="#{general.employee.updates}">
+                            Employee Updates
+                        </strong>
+                        <p th:text="#{general.employee.description}">
+                            Get notified about employee changes.
+                        </p>
+                    </div>
+
+                    <input type="checkbox"
+                           id="employeeNotifications"
+                           th:field="*{employeeNotifications}">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong th:text="#{general.system.notifications}">
+                            System Notifications
+                        </strong>
+                        <p th:text="#{general.system.description}">
+                            Receive important system alerts.
+                        </p>
+                    </div>
+
+                    <input type="checkbox"
+                           id="systemNotifications"
+                           th:field="*{systemNotifications}">
+                </div>
+
+            </section>
+
+            <!-- SYSTEM PREFERENCES -->
+            <section class="card">
+
+                <h2 th:text="#{general.system.preferences}">
+                    System Preferences
+                </h2>
+
+                <p class="description"
+                   th:text="#{general.system.preferences.description}">
+                    Manage general display preferences.
+                </p>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong th:text="#{general.compact.display}">
+                            Compact Display
+                        </strong>
+
+                        <p th:text="#{general.compact.description}">
+                            Use a more compact application layout.
+                        </p>
+                    </div>
+
+                    <input type="checkbox"
+                           id="compactDisplay"
+                           th:field="*{compactDisplay}">
+                </div>
+
+                <button type="submit"
+                        class="primary"
+                        th:text="#{general.save}">
+                    Save Settings
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="resetSettings()"
+                        th:text="#{general.reset}">
+                    Reset
+                </button>
+
+            </section>
+
+        </form>
+
+    </main>
+
+    <script>
+        // Apply compact display based on saved checkbox value.
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const compactCheckbox =
+                document.getElementById("compactDisplay");
+
+            document.body.classList.toggle(
+                "compact",
+                compactCheckbox.checked
+            );
+
+            compactCheckbox.addEventListener("change", function () {
+
+                document.body.classList.toggle(
+                    "compact",
+                    compactCheckbox.checked
+                );
+
+            });
+
+        });
+
+        // Reset settings and save default values to MySQL.
+        function resetSettings() {
+
+            if (!confirm("Are you sure you want to reset all settings?")) {
+                return;
+            }
+
+            document.getElementById("appName").value = "Magnus";
+            document.getElementById("language").value = "English";
+            document.getElementById("dateFormat").value = "DD-MM-YYYY";
+            document.getElementById("timeFormat").value = "12-hour";
+
+            document.getElementById("emailNotifications").checked = true;
+            document.getElementById("employeeNotifications").checked = true;
+            document.getElementById("systemNotifications").checked = true;
+            document.getElementById("compactDisplay").checked = false;
+
+            document.getElementById("settingsForm").submit();
+        }
+    </script>
+
+</body>
+</html>

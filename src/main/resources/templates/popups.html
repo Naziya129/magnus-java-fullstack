@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Popups - Magnus</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background: #f5f6fa; }
+        h1 { color: #194b3e; }
+        button {
+            background: #194b3e; color: white;
+            padding: 14px 22px; margin: 10px;
+            border: none; cursor: pointer; border-radius: 5px;
+        }
+        button:hover { background: #26765e; }
+        .section {
+            background: white; padding: 20px;
+            margin: 20px 0; border-radius: 8px;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+<body>
+
+<h1>Popups</h1>
+<p>Explore different popup options.</p>
+
+<div class="section">
+    <h2>Popup Windows</h2>
+    <button onclick="showPopup('Popup One')">Popup One</button>
+    <button onclick="showPopup('Popup Two')">Popup Two</button>
+    <button onclick="showPopup('Popup Three')">Popup Three</button>
+    <button onclick="showPopup('Duplicate Popup')">Duplicate</button>
+    <button onclick="window.open('/more/popups', '_blank')">Duplicate Tab</button>
+    <button onclick="showPopup('In Window Popup')">In Window Popup</button>
+</div>
+
+<div class="section">
+    <h2>JavaScript Popups</h2>
+    <button onclick="alert('Welcome to Magnus!')">Alert Box</button>
+    <button onclick="confirmAction()">Confirm Box</button>
+    <button onclick="promptAction()">Prompt Box</button>
+</div>
+
+<div id="popup" class="section" style="display:none;">
+    <h2 id="popupTitle"></h2>
+    <p>This is a Magnus popup window.</p>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<a href="/more">Back to More Options</a>
+
+<script>
+    function showPopup(name) {
+        document.getElementById("popupTitle").innerText = name;
+        document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+
+    function confirmAction() {
+        let result = confirm("Do you want to continue?");
+        alert(result ? "You clicked OK" : "You clicked Cancel");
+    }
+
+    function promptAction() {
+        let name = prompt("Please enter your name:");
+        if (name !== null) {
+            alert("Welcome " + name);
+        }
+    }
+</script>
+
+</body>
+</html>

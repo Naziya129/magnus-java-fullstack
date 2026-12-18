@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}"
+      th:dir="${#locale.language == 'ur' ? 'rtl' : 'ltr'}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Magnus</title>
+	
+	<style>
+	    * {
+	        margin: 0;
+	        padding: 0;
+	        box-sizing: border-box;
+	        font-family: Arial, Helvetica, sans-serif;
+	    }
+
+	    body {
+	        background: #F3F5FB;
+	        color: #1E293B;
+	    }
+
+	    /* MAIN LAYOUT */
+	    .dashboard {
+	        display: flex;
+	        min-height: 100vh;
+	    }
+
+	    /* SIDEBAR - MATCHED WITH EMPLOYEES PAGE */
+	    .sidebar {
+	        width: 280px;
+	        min-height: 100vh;
+	        background: #355C8A;
+	        color: white;
+	        padding: 30px 20px;
+	        flex-shrink: 0;
+	    }
+
+	    .logo {
+	        text-align: center;
+	        font-size: 34px;
+	        font-weight: bold;
+	        margin-bottom: 65px;
+	        letter-spacing: 1px;
+	        color: white;
+	    }
+
+	    .sidebar h3,
+	    .menu-title {
+	        font-size: 14px;
+	        color: #DCE8F7;
+	        margin: 0 15px 25px;
+	        letter-spacing: 1px;
+	        font-weight: bold;
+	    }
+
+	    .sidebar nav,
+	    .menu {
+	        display: block;
+	    }
+
+	    .sidebar a,
+	    .menu a {
+	        display: flex;
+	        align-items: center;
+	        padding: 17px 15px;
+	        margin-bottom: 12px;
+	        color: #FFFFFF;
+	        text-decoration: none;
+	        border-radius: 12px;
+	        font-size: 16px;
+	        font-weight: normal;
+	        line-height: 1.4;
+	        gap: 12px;
+	        transition: 0.3s;
+	    }
+
+	    .sidebar a:hover,
+	    .sidebar a.active,
+	    .menu a:hover,
+	    .menu a.active {
+	        background: #2563EB;
+	        color: white;
+	    }
+
+	    /* MAIN CONTENT */
+	    .main-content {
+	        flex: 1;
+	        min-width: 0;
+	        padding: 35px 40px;
+	    }
+
+	    /* HEADER */
+	    .topbar {
+	        display: flex;
+	        justify-content: space-between;
+	        align-items: center;
+	        flex-wrap: wrap;
+	        gap: 15px;
+	        margin-bottom: 35px;
+	    }
+
+	    .topbar h1 {
+	        font-size: 34px;
+	        color: #1E293B;
+	        margin-bottom: 12px;
+	    }
+
+	    .topbar-right {
+	        display: flex;
+	        align-items: center;
+	        gap: 15px;
+	        flex-wrap: wrap;
+	    }
+
+	    .language-form,
+	    .user-info {
+	        background: white;
+	        padding: 14px 18px;
+	        border-radius: 12px;
+	        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+	    }
+
+	    .language-form {
+	        display: flex;
+	        align-items: center;
+	        gap: 10px;
+	    }
+
+	    .language-form label {
+	        font-size: 15px;
+	        font-weight: bold;
+	    }
+
+	    .language-form select {
+	        padding: 9px 12px;
+	        border: 1px solid #D6DEEA;
+	        border-radius: 8px;
+	        background: white;
+	        font-size: 15px;
+	        cursor: pointer;
+	    }
+
+	    .user-info {
+	        font-size: 16px;
+	        font-weight: 500;
+	    }
+
+	    /* WELCOME SECTION */
+	    .welcome-box {
+	        background: white;
+	        padding: 30px;
+	        border-radius: 20px;
+	        margin-bottom: 30px;
+	        box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+	    }
+
+	    .welcome-box h2 {
+	        color: #1E293B;
+	        font-size: 25px;
+	        margin-bottom: 12px;
+	    }
+
+	    .welcome-box p {
+	        color: #7B8798;
+	        font-size: 16px;
+	        line-height: 1.7;
+	    }
+
+	    /* SETTINGS CARDS */
+	    .settings-grid {
+	        display: grid;
+	        grid-template-columns: repeat(2, minmax(0, 1fr));
+	        gap: 25px;
+	    }
+
+	    .settings-card {
+	        background: white;
+	        padding: 30px;
+	        border-radius: 20px;
+	        border: 1px solid #EDF0F5;
+	        box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+	        transition: 0.2s;
+	    }
+
+	    .settings-card:hover {
+	        transform: translateY(-3px);
+	        box-shadow: 0 8px 20px rgba(30,41,59,0.08);
+	    }
+
+	    .icon {
+	        width: 65px;
+	        height: 65px;
+	        display: flex;
+	        justify-content: center;
+	        align-items: center;
+	        background: #EFF6FF;
+	        border-radius: 15px;
+	        font-size: 30px;
+	        margin-bottom: 20px;
+	    }
+
+	    .settings-card h3 {
+	        color: #1E293B;
+	        font-size: 21px;
+	        margin-bottom: 12px;
+	    }
+
+	    .settings-card p {
+	        color: #7B8798;
+	        font-size: 16px;
+	        line-height: 1.7;
+	        min-height: 55px;
+	        margin-bottom: 22px;
+	    }
+
+	    .settings-card a {
+	        display: inline-block;
+	        background: #2563EB;
+	        color: white;
+	        padding: 14px 22px;
+	        border-radius: 9px;
+	        text-decoration: none;
+	        font-size: 15px;
+	        font-weight: bold;
+	        transition: 0.3s;
+	    }
+
+	    .settings-card a:hover {
+	        background: #1D4ED8;
+	        transform: translateY(-2px);
+	    }
+
+	    /* FOOTER */
+	    .footer {
+	        text-align: center;
+	        color: #7B8798;
+	        font-size: 14px;
+	        padding: 20px;
+	        margin-top: 40px;
+	    }
+
+	    /* URDU DIRECTION */
+	    [dir="rtl"] .sidebar {
+	        direction: rtl;
+	    }
+
+	    [dir="rtl"] .sidebar h3,
+	    [dir="rtl"] .menu-title {
+	        margin-left: 0;
+	        margin-right: 15px;
+	    }
+
+	    /* RESPONSIVE DESIGN */
+	    @media (max-width: 1000px) {
+	        .sidebar {
+	            width: 240px;
+	        }
+
+	        .main-content {
+	            padding: 25px;
+	        }
+	    }
+
+	    @media (max-width: 700px) {
+	        .dashboard {
+	            flex-direction: column;
+	        }
+
+	        .sidebar {
+	            width: 100%;
+	            min-height: auto;
+	            padding: 20px;
+	        }
+
+	        .logo {
+	            margin-bottom: 20px;
+	        }
+
+	        .sidebar h3,
+	        .menu-title {
+	            margin-bottom: 12px;
+	        }
+
+	        .sidebar nav,
+	        .menu {
+	            display: flex;
+	            flex-wrap: wrap;
+	            gap: 8px;
+	        }
+
+	        .sidebar a,
+	        .menu a {
+	            padding: 12px;
+	            margin: 0;
+	            font-size: 14px;
+	        }
+
+	        .main-content {
+	            padding: 20px 18px;
+	        }
+
+	        .topbar {
+	            flex-direction: column;
+	            align-items: flex-start;
+	        }
+
+	        .topbar h1 {
+	            font-size: 27px;
+	        }
+
+	        .settings-grid {
+	            grid-template-columns: 1fr;
+	        }
+
+	        .welcome-box,
+	        .settings-card {
+	            padding: 20px;
+	        }
+	    }
+	</style>
+
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">MAGNUS</div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a th:href="@{/}"
+               th:text="#{nav.dashboard}">
+                🏠 Dashboard
+            </a>
+
+            <a th:href="@{/employees}"
+               th:text="#{nav.employee}">
+                👥 Employees
+            </a>
+
+            <a th:href="@{/more}"
+               th:text="#{nav.more}">
+                📂 More Options
+            </a>
+
+            <a th:href="@{/settings}"
+               class="active"
+               th:text="#{nav.settings}">
+                ⚙️ Settings
+            </a>
+
+        </nav>
+            <form class="sidebar-logout" th:action="@{/logout}" method="post">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+
+            <h1 th:text="#{settings.title}">
+                Settings
+            </h1>
+
+            <div class="topbar-right">
+
+                <!-- Language Selector -->
+                <form class="language-form"
+                      th:action="@{/settings}"
+                      method="get">
+
+                    <label for="language"
+                           th:text="#{settings.language}">
+                        Language
+                    </label>
+
+                    <select id="language"
+                            name="lang"
+                            onchange="saveMagnusLanguageAndSubmit(this)">
+
+                        <option value="en"
+                                th:selected="${#locale.language == 'en'}">
+                            English
+                        </option>
+
+                        <option value="te"
+                                th:selected="${#locale.language == 'te'}">
+                            తెలుగు
+                        </option>
+
+                        <option value="hi"
+                                th:selected="${#locale.language == 'hi'}">
+                            हिन्दी
+                        </option>
+
+                        <option value="ur"
+                                th:selected="${#locale.language == 'ur'}">
+                            اردو
+                        </option>
+
+                    </select>
+                </form>
+
+                <div class="user-info">
+                    👤
+                    <span th:text="${currentUserName}">
+                        Administrator
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <section class="welcome-box">
+
+            <h2 th:text="#{settings.application}">
+                Application Settings
+            </h2>
+
+            <p th:text="#{settings.description}">
+                Manage your account, security, users and application
+                preferences from one place. Choose a settings option below.
+            </p>
+
+        </section>
+
+        <!-- Settings Cards -->
+        <section class="settings-grid">
+
+            <!-- Profile Settings -->
+            <div class="settings-card">
+
+                <div class="icon">👤</div>
+
+                <h3 th:text="#{settings.profile}">
+                    Profile Settings
+                </h3>
+
+                <p th:text="#{settings.profile.description}">
+                    View and manage your personal profile information
+                    and account details.
+                </p>
+
+                <a th:href="@{/settings/profile}"
+                   th:text="#{settings.profile.button}">
+                    Manage Profile →
+                </a>
+
+            </div>
+
+            <!-- Change Password -->
+            <div class="settings-card">
+
+                <div class="icon">🔒</div>
+
+                <h3 th:text="#{settings.password}">
+                    Change Password
+                </h3>
+
+                <p th:text="#{settings.password.description}">
+                    Update your account password and maintain the security
+                    of your account.
+                </p>
+
+                <a th:href="@{/settings/password}"
+                   th:text="#{settings.password.button}">
+                    Change Password →
+                </a>
+
+            </div>
+
+            <!-- User Management -->
+            <div class="settings-card">
+
+                <div class="icon">👥</div>
+
+                <h3 th:text="#{settings.users}">
+                    User Management
+                </h3>
+
+                <p th:text="#{settings.users.description}">
+                    Manage application users, assign roles and control
+                    access permissions.
+                </p>
+
+                <a th:href="@{/settings/users}"
+                   th:text="#{settings.users.button}">
+                    Manage Users →
+                </a>
+
+            </div>
+
+            <!-- General Settings -->
+            <div class="settings-card">
+
+                <div class="icon">⚙️</div>
+
+                <h3 th:text="#{settings.general}">
+                    General Settings
+                </h3>
+
+                <p th:text="#{settings.general.description}">
+                    Manage general application preferences and
+                    configuration options.
+                </p>
+
+                <a th:href="@{/settings/general}"
+                   th:text="#{settings.general.button}">
+                    General Settings →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <div class="footer" th:text="#{settings.footer}">
+            © 2026 Magnus Application. All Rights Reserved.
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    function saveMagnusLanguageAndSubmit(select) {
+
+        const languageNames = {
+            en: "English",
+            te: "Telugu",
+            hi: "Hindi",
+            ur: "Urdu"
+        };
+
+        let current = {};
+
+        try {
+            current = JSON.parse(
+                localStorage.getItem("magnusSettings") || "{}"
+            );
+        } catch (error) {
+            current = {};
+        }
+
+        current.language = languageNames[select.value] || "English";
+
+        localStorage.setItem(
+            "magnusSettings",
+            JSON.stringify(current)
+        );
+
+        select.form.submit();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const languageSelect = document.getElementById("language");
+        const code = languageSelect ? languageSelect.value : "en";
+
+        const languageNames = {
+            en: "English",
+            te: "Telugu",
+            hi: "Hindi",
+            ur: "Urdu"
+        };
+
+        let current = {};
+
+        try {
+            current = JSON.parse(
+                localStorage.getItem("magnusSettings") || "{}"
+            );
+        } catch (error) {
+            current = {};
+        }
+
+        current.language = languageNames[code] || "English";
+
+        localStorage.setItem(
+            "magnusSettings",
+            JSON.stringify(current)
+        );
+    });
+</script>
+
+</body>
+</html>

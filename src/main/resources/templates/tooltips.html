@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnus - Tooltips</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f6fa;
+        }
+
+        h1 {
+            color: #194d3f;
+        }
+
+        .tooltip-container {
+            background: white;
+            padding: 40px;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin: 25px;
+        }
+
+        .tooltip button {
+            background: #194d3f;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+        }
+
+        a {
+            color: #194d3f;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Tooltips</h1>
+    <p>Move your mouse over the buttons to see tooltip information.</p>
+
+    <div class="tooltip-container">
+
+        <h2>Hover Over These Buttons</h2>
+
+        <div class="tooltip">
+            <button>Home</button>
+            <span class="tooltip-text">Go to Home Page</span>
+        </div>
+
+        <div class="tooltip">
+            <button>Employee</button>
+            <span class="tooltip-text">Manage Employee Records</span>
+        </div>
+
+        <div class="tooltip">
+            <button>Settings</button>
+            <span class="tooltip-text">Manage Application Settings</span>
+        </div>
+
+    </div>
+
+    <br><br>
+    <a href="/more">Back to More Options</a>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Magnus - Autocomplete</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        h1 {
+            color: #174b3e;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 650px;
+        }
+
+        input {
+            padding: 12px;
+            width: 90%;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            background: #174b3e;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #174b3e;
+            color: white;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .tag button {
+            background: transparent;
+            padding: 0 5px;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Autocomplete</h1>
+    <p>Explore Single Values, Multiple Values and Tags.</p>
+
+    <!-- Single Value -->
+    <div class="section">
+        <h2>Single Value</h2>
+
+        <input type="text"
+               list="singleOptions"
+               placeholder="Enter a name">
+
+        <datalist id="singleOptions">
+            <option value="Java">
+            <option value="Python">
+            <option value="JavaScript">
+            <option value="Testing">
+            <option value="MySQL">
+        </datalist>
+    </div>
+
+    <!-- Multiple Values -->
+    <div class="section">
+        <h2>Multiple Values</h2>
+
+        <input type="text"
+               list="multipleOptions"
+               id="multipleInput"
+               placeholder="Select or type a value">
+
+        <datalist id="multipleOptions">
+            <option value="Java">
+            <option value="Python">
+            <option value="JavaScript">
+            <option value="Testing">
+            <option value="MySQL">
+        </datalist>
+
+        <button onclick="addMultipleValue()">Add Value</button>
+
+        <p id="multipleResult"></p>
+    </div>
+
+    <!-- Tags -->
+    <div class="section">
+        <h2>Tags</h2>
+
+        <input type="text"
+               id="tagInput"
+               placeholder="Enter a tag">
+
+        <button onclick="addTag()">Add Tag</button>
+
+        <div id="tagContainer"></div>
+    </div>
+
+    <br>
+    <a href="/more">Back to More Options</a>
+
+    <script>
+        function addMultipleValue() {
+            const input = document.getElementById("multipleInput");
+            const result = document.getElementById("multipleResult");
+
+            if (input.value.trim() !== "") {
+                const item = document.createElement("span");
+                item.textContent = input.value + "  ";
+                result.appendChild(item);
+                input.value = "";
+            }
+        }
+
+        function addTag() {
+            const input = document.getElementById("tagInput");
+            const container = document.getElementById("tagContainer");
+
+            const value = input.value.trim();
+
+            if (value !== "") {
+                const tag = document.createElement("span");
+                tag.className = "tag";
+
+                const text = document.createElement("span");
+                text.textContent = value;
+
+                const remove = document.createElement("button");
+                remove.textContent = "×";
+                remove.type = "button";
+                remove.onclick = function() {
+                    tag.remove();
+                };
+
+                tag.appendChild(text);
+                tag.appendChild(remove);
+                container.appendChild(tag);
+
+                input.value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>

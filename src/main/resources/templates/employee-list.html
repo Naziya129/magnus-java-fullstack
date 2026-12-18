@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnus - Employee Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #F3F5FB;
+            color: #1E293B;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #355C8A;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 65px;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .sidebar h3 {
+            font-size: 14px;
+            color: #DCE8F7;
+            margin: 0 15px 25px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 17px 15px;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563EB;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 40px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .top-header h1 {
+            font-size: 34px;
+            color: #1E293B;
+            margin-bottom: 12px;
+        }
+
+        .top-header p {
+            color: #7B8798;
+            font-size: 16px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 14px;
+            color: #355C8A;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            white-space: nowrap;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card p {
+            color: #7B8798;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+            color: #1E293B;
+        }
+
+        .stat-card .active-status {
+            color: #16A34A;
+        }
+
+        /* SECTIONS */
+        .section {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            color: #1E293B;
+            font-size: 25px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #2563EB;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #E8EDF5;
+            color: #263445;
+        }
+
+        .btn-secondary:hover {
+            background: #D8E0EC;
+        }
+
+        /* SEARCH FORM */
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #44546A;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D6DEEA;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .search-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #EDF3FB;
+        }
+
+        th {
+            padding: 15px 12px;
+            color: #263C5A;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #E8EDF4;
+            font-size: 13px;
+            color: #526176;
+        }
+
+        tbody tr:hover {
+            background: #F7FAFF;
+        }
+
+        .serial-number {
+            font-weight: bold;
+            color: #2563EB;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 7px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .edit-btn {
+            background: #E8F0FF;
+            color: #2563EB;
+        }
+
+        .edit-btn:hover {
+            background: #D8E6FF;
+        }
+
+        .delete-btn {
+            background: #FEECEC;
+            color: #DC2626;
+        }
+
+        .delete-btn:hover {
+            background: #FDDADA;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #7B8798;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            color: #7B8798;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1000px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar h3 {
+                margin-bottom: 12px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .sidebar a {
+                padding: 12px;
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .main-content {
+                padding: 20px 18px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .top-header h1 {
+                font-size: 27px;
+            }
+
+            .stats,
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-actions {
+                grid-column: auto;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">MAGNUS</div>
+
+        <h3 data-i18n="mainMenu">MAIN MENU</h3>
+
+        <nav>
+            <a th:href="@{/}" data-i18n="dashboard">
+                🏠 Dashboard
+            </a>
+
+            <a th:href="@{/employees}" class="active" data-i18n="employeeMenu">
+                👥 Employees
+            </a>
+
+            <a th:href="@{/more}" data-i18n="moreOptions">
+                📁 More Options
+            </a>
+
+            <a th:href="@{/settings}" data-i18n="settings">
+                ⚙ Settings
+            </a>
+        </nav>
+
+            <form class="sidebar-logout" th:action="@{/logout}" method="post">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="top-header">
+
+            <div>
+                <h1 data-i18n="employeeTitle">Employee</h1>
+
+                <p data-i18n="employeeDescription">
+                    Manage and organize your employee records.
+                </p>
+            </div>
+
+            <div class="welcome" data-i18n="welcome">
+                Welcome to Magnus
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <p data-i18n="totalEmployees">Total Employees</p>
+                <h2 th:text="${#lists.size(employees)}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p data-i18n="employeeManagement">Employee</p>
+                <h2>CRUD</h2>
+            </div>
+
+            <div class="stat-card">
+                <p data-i18n="recordStatus">Record Status</p>
+                <h2 class="active-status" data-i18n="active">Active</h2>
+            </div>
+
+        </div>
+
+        <!-- SEARCH EMPLOYEES -->
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2 data-i18n="searchEmployees">
+                    Search Employees
+                </h2>
+
+                <a th:href="@{/employees/create}"
+                   class="btn btn-primary"
+                   data-i18n="addEmployee">
+                    + Add New Employee
+                </a>
+
+            </div>
+
+            <form th:action="@{/employees/search}"
+                  method="get"
+                  class="search-form">
+
+                <div class="form-group">
+
+                    <label for="name" data-i18n="employeeName">
+                        Employee Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           th:value="${searchName}"
+                           data-i18n-placeholder="enterName"
+                           placeholder="Enter employee name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="mobileNumber" data-i18n="mobileNumber">
+                        Mobile Number
+                    </label>
+
+                    <input type="text"
+                           id="mobileNumber"
+                           name="mobileNumber"
+                           th:value="${searchMobile}"
+                           data-i18n-placeholder="enterMobile"
+                           placeholder="Enter mobile number">
+
+                </div>
+
+                <div class="search-actions">
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            data-i18n="search">
+                        Search
+                    </button>
+
+                    <a th:href="@{/employees}"
+                       class="btn btn-secondary"
+                       data-i18n="clear">
+                        Clear
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- EMPLOYEE RECORDS -->
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2 data-i18n="employeeRecords">
+                    Employee Records
+                </h2>
+
+                <span style="color:#7B8798; font-size:14px;"
+                      th:text="|${#lists.size(employees)} Records|">
+                    0 Records
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th data-i18n="serialNo">S.No.</th>
+                            <th data-i18n="firstName">First Name</th>
+                            <th data-i18n="lastName">Last Name</th>
+                            <th data-i18n="email">Email</th>
+                            <th data-i18n="mobile">Mobile Number</th>
+                            <th data-i18n="gender">Gender</th>
+                            <th data-i18n="country">Country</th>
+                            <th data-i18n="city">City</th>
+                            <th data-i18n="otherCity">Other City</th>
+                            <th data-i18n="skills">Skills</th>
+                            <th data-i18n="action">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- CONTINUOUS SERIAL NUMBER -->
+                        <tr th:each="employee, iterStat : ${employees}">
+
+                            <td class="serial-number"
+                                th:text="${iterStat.count}">
+                                1
+                            </td>
+
+                            <td th:text="${employee.firstName}"></td>
+                            <td th:text="${employee.lastName}"></td>
+                            <td th:text="${employee.email}"></td>
+                            <td th:text="${employee.mobileNumber}"></td>
+                            <td th:text="${employee.gender}"></td>
+                            <td th:text="${employee.country}"></td>
+                            <td th:text="${employee.city}"></td>
+
+                            <td th:text="${employee.otherCity ? 'Yes' : 'No'}"></td>
+
+                            <td th:text="${employee.skills}"></td>
+
+                            <td>
+                                <div class="action-buttons">
+
+                                    <!-- DATABASE ID IS STILL USED FOR EDIT -->
+                                    <a th:href="@{/employees/edit/{id}(id=${employee.id})}"
+                                       class="edit-btn"
+                                       data-i18n="edit">
+                                        Edit
+                                    </a>
+
+                                    <!-- DATABASE ID IS STILL USED FOR DELETE -->
+                                    <a th:href="@{/employees/delete/{id}(id=${employee.id})}"
+                                       class="delete-btn"
+                                       onclick="return confirm('Are you sure you want to delete this employee?');"
+                                       data-i18n="delete">
+                                        Delete
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <!-- EMPTY RECORD MESSAGE -->
+                        <tr th:if="${#lists.isEmpty(employees)}">
+
+                            <td colspan="11"
+                                class="empty-message"
+                                data-i18n="noEmployees">
+                                No employees found. Add a new employee to get started.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <div class="footer" data-i18n="footer">
+            Magnus Employee Management System | All Rights Reserved
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const translations = {
+
+    English: {
+        mainMenu: "MAIN MENU",
+        dashboard: "🏠 Dashboard",
+        employeeMenu: "👥 Employees",
+        moreOptions: "📁 More Options",
+        settings: "⚙ Settings",
+        employeeTitle: "Employee",
+        employeeDescription: "Manage and organize your employee records.",
+        welcome: "Welcome to Magnus",
+        totalEmployees: "Total Employees",
+        employeeManagement: "Employee",
+        recordStatus: "Record Status",
+        active: "Active",
+        searchEmployees: "Search Employees",
+        addEmployee: "+ Add New Employee",
+        employeeName: "Employee Name",
+        mobileNumber: "Mobile Number",
+        enterName: "Enter employee name",
+        enterMobile: "Enter mobile number",
+        search: "Search",
+        clear: "Clear",
+        employeeRecords: "Employee Records",
+        serialNo: "S.No.",
+        firstName: "First Name",
+        lastName: "Last Name",
+        email: "Email",
+        mobile: "Mobile Number",
+        gender: "Gender",
+        country: "Country",
+        city: "City",
+        otherCity: "Other City",
+        skills: "Skills",
+        action: "Action",
+        edit: "Edit",
+        delete: "Delete",
+        noEmployees: "No employees found. Add a new employee to get started.",
+        footer: "Magnus Employee Management System | All Rights Reserved"
+    },
+
+    Hindi: {
+        mainMenu: "मुख्य मेनू",
+        dashboard: "🏠 डैशबोर्ड",
+        employeeMenu: "👥 कर्मचारी",
+        moreOptions: "📁 अन्य विकल्प",
+        settings: "⚙ सेटिंग्स",
+        employeeTitle: "कर्मचारी प्रबंधन",
+        employeeDescription: "अपने कर्मचारियों के रिकॉर्ड प्रबंधित करें।",
+        welcome: "मैग्नस में आपका स्वागत है",
+        totalEmployees: "कुल कर्मचारी",
+        employeeManagement: "कर्मचारी प्रबंधन",
+        recordStatus: "रिकॉर्ड स्थिति",
+        active: "सक्रिय",
+        searchEmployees: "कर्मचारी खोजें",
+        addEmployee: "+ नया कर्मचारी जोड़ें",
+        employeeName: "कर्मचारी का नाम",
+        mobileNumber: "मोबाइल नंबर",
+        enterName: "कर्मचारी का नाम दर्ज करें",
+        enterMobile: "मोबाइल नंबर दर्ज करें",
+        search: "खोजें",
+        clear: "साफ़ करें",
+        employeeRecords: "कर्मचारी रिकॉर्ड",
+        serialNo: "क्रम संख्या",
+        firstName: "पहला नाम",
+        lastName: "उपनाम",
+        email: "ईमेल",
+        mobile: "मोबाइल नंबर",
+        gender: "लिंग",
+        country: "देश",
+        city: "शहर",
+        otherCity: "अन्य शहर",
+        skills: "कौशल",
+        action: "कार्यवाही",
+        edit: "संपादित करें",
+        delete: "हटाएं",
+        noEmployees: "कोई कर्मचारी नहीं मिला। शुरू करने के लिए नया कर्मचारी जोड़ें।",
+        footer: "मैग्नस कर्मचारी प्रबंधन प्रणाली | सर्वाधिकार सुरक्षित"
+    },
+
+    Telugu: {
+        mainMenu: "ప్రధాన మెను",
+        dashboard: "🏠 డాష్‌బోర్డ్",
+        employeeMenu: "👥 ఉద్యోగులు",
+        moreOptions: "📁 మరిన్ని ఎంపికలు",
+        settings: "⚙ సెట్టింగ్‌లు",
+        employeeTitle: "ఉద్యోగుల నిర్వహణ",
+        employeeDescription: "మీ ఉద్యోగుల రికార్డులను నిర్వహించండి.",
+        welcome: "మాగ్నస్‌కు స్వాగతం",
+        totalEmployees: "మొత్తం ఉద్యోగులు",
+        employeeManagement: "ఉద్యోగుల నిర్వహణ",
+        recordStatus: "రికార్డు స్థితి",
+        active: "క్రియాశీలం",
+        searchEmployees: "ఉద్యోగులను వెతకండి",
+        addEmployee: "+ కొత్త ఉద్యోగిని జోడించండి",
+        employeeName: "ఉద్యోగి పేరు",
+        mobileNumber: "మొబైల్ నంబర్",
+        enterName: "ఉద్యోగి పేరును నమోదు చేయండి",
+        enterMobile: "మొబైల్ నంబర్ నమోదు చేయండి",
+        search: "వెతకండి",
+        clear: "తొలగించండి",
+        employeeRecords: "ఉద్యోగుల రికార్డులు",
+        serialNo: "వరుస సంఖ్య",
+        firstName: "మొదటి పేరు",
+        lastName: "చివరి పేరు",
+        email: "ఈమెయిల్",
+        mobile: "మొబైల్ నంబర్",
+        gender: "లింగం",
+        country: "దేశం",
+        city: "నగరం",
+        otherCity: "ఇతర నగరం",
+        skills: "నైపుణ్యాలు",
+        action: "చర్య",
+        edit: "సవరించు",
+        delete: "తొలగించు",
+        noEmployees: "ఉద్యోగులు కనుగొనబడలేదు. కొత్త ఉద్యోగిని జోడించండి.",
+        footer: "మాగ్నస్ ఉద్యోగుల నిర్వహణ వ్యవస్థ | అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి"
+    },
+
+    Urdu: {
+        mainMenu: "مین مینو",
+        dashboard: "🏠 ڈیش بورڈ",
+        employeeMenu: "👥 ملازمین",
+        moreOptions: "📁 مزید اختیارات",
+        settings: "⚙ ترتیبات",
+        employeeTitle: "ملازمین کا انتظام",
+        employeeDescription: "اپنے ملازمین کے ریکارڈ کا انتظام کریں۔",
+        welcome: "میگنس میں خوش آمدید",
+        totalEmployees: "کل ملازمین",
+        employeeManagement: "ملازمین کا انتظام",
+        recordStatus: "ریکارڈ کی حالت",
+        active: "فعال",
+        searchEmployees: "ملازمین تلاش کریں",
+        addEmployee: "+ نیا ملازم شامل کریں",
+        employeeName: "ملازم کا نام",
+        mobileNumber: "موبائل نمبر",
+        enterName: "ملازم کا نام درج کریں",
+        enterMobile: "موبائل نمبر درج کریں",
+        search: "تلاش کریں",
+        clear: "صاف کریں",
+        employeeRecords: "ملازمین کے ریکارڈ",
+        serialNo: "نمبر شمار",
+        firstName: "پہلا نام",
+        lastName: "آخری نام",
+        email: "ای میل",
+        mobile: "موبائل نمبر",
+        gender: "صنف",
+        country: "ملک",
+        city: "شہر",
+        otherCity: "دوسرا شہر",
+        skills: "مہارتیں",
+        action: "عمل",
+        edit: "ترمیم",
+        delete: "حذف کریں",
+        noEmployees: "کوئی ملازم نہیں ملا۔ نیا ملازم شامل کریں۔",
+        footer: "میگنس ملازمین کا نظام | جملہ حقوق محفوظ ہیں"
+    }
+
+};
+
+function applyLanguage() {
+
+    let savedSettings = localStorage.getItem("magnusSettings");
+    let selectedLanguage = "English";
+
+    if (savedSettings) {
+        try {
+            const settings = JSON.parse(savedSettings);
+            selectedLanguage = settings.language || "English";
+        } catch (error) {
+            console.error("Could not read saved settings:", error);
+        }
+    }
+
+    const dictionary =
+        translations[selectedLanguage] || translations.English;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (dictionary[key]) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if (dictionary[key]) {
+            element.placeholder = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang =
+        selectedLanguage === "Urdu" ? "ur" :
+        selectedLanguage === "Hindi" ? "hi" :
+        selectedLanguage === "Telugu" ? "te" : "en";
+
+    document.documentElement.dir =
+        selectedLanguage === "Urdu" ? "rtl" : "ltr";
+
+}
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === "magnusSettings") {
+        applyLanguage();
+    }
+
+});
+
+document.addEventListener("DOMContentLoaded", applyLanguage);
+
+</script>
+
+</body>
+</html>

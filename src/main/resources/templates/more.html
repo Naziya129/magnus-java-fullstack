@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnus - More Options</title>
+
+		<style>
+	* {
+	    margin: 0;
+	    padding: 0;
+	    box-sizing: border-box;
+	    font-family: Arial, Helvetica, sans-serif;
+	}
+
+	body {
+	    background: #F3F5FB;
+	    color: #1E293B;
+	}
+
+	/* MAIN LAYOUT */
+	.dashboard {
+	    display: flex;
+	    min-height: 100vh;
+	}
+
+	/* SIDEBAR - SAME AS EMPLOYEES.HTML */
+	.sidebar {
+	    width: 280px;
+	    min-height: 100vh;
+	    background: #355C8A;
+	    color: white;
+	    padding: 30px 20px;
+	    flex-shrink: 0;
+	}
+
+	.logo {
+	    text-align: center;
+	    font-size: 34px;
+	    font-weight: bold;
+	    margin-bottom: 65px;
+	    letter-spacing: 1px;
+	    color: white;
+	}
+
+	.sidebar-heading {
+	    font-size: 14px;
+	    font-weight: bold;
+	    color: #DCE8F7;
+	    margin: 0 15px 25px;
+	    letter-spacing: 1px;
+	}
+
+	.sidebar a {
+	    display: flex;
+	    align-items: center;
+	    padding: 17px 15px;
+	    margin-bottom: 12px;
+	    color: #FFFFFF;
+	    text-decoration: none;
+	    border-radius: 12px;
+	    font-size: 16px;
+		gap: 12px;
+	    transition: 0.3s;
+	}
+
+	.sidebar a:hover,
+	.sidebar a.active {
+	    background: #2563EB;
+	    color: white;
+	}
+
+	/* MAIN CONTENT */
+	.main-content {
+	    flex: 1;
+	    min-width: 0;
+	    padding: 35px 40px;
+	}
+
+	/* HEADER */
+	.top-header {
+	    display: flex;
+	    justify-content: space-between;
+	    align-items: center;
+	    flex-wrap: wrap;
+	    gap: 15px;
+	    margin-bottom: 35px;
+	}
+
+	.top-header h1 {
+	    font-size: 34px;
+	    color: #1E293B;
+	    margin-bottom: 12px;
+	}
+
+	.top-header p {
+	    color: #7B8798;
+	    font-size: 16px;
+	    
+	}
+
+	/* LANGUAGE SELECTOR */
+	.welcome {
+	    background: white;
+	    padding: 18px 25px;
+	    border-radius: 14px;
+	    color: #355C8A;
+	    font-weight: bold;
+	    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+	}
+
+	.welcome label {
+	    display: block;
+	    font-size: 14px;
+	    font-weight: bold;
+	    color: #475569;
+	    margin-bottom: 8px;
+	}
+
+	.welcome select {
+	    border: 1px solid #D6DEEA;
+	    padding: 9px 12px;
+	    border-radius: 8px;
+	    background: white;
+	    color: #2563EB;
+	    font-size: 15px;
+	    cursor: pointer;
+	}
+
+	/* INTRODUCTION */
+	.intro {
+	    background: white;
+	    padding: 35px;
+	    border-radius: 20px;
+	    margin-bottom: 35px;
+	    box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+	}
+
+	.intro h2 {
+	    color: #1E293B;
+	    font-size: 25px;
+	    margin-bottom: 15px;
+	}
+
+	.intro p {
+	    color: #64748B;
+	    font-size: 16px;
+	    line-height: 1.7;
+	}
+
+	.section-title {
+	    margin-bottom: 25px;
+	    color: #1E293B;
+	    font-size: 25px;
+	}
+
+	/* FEATURE CARDS */
+	.features {
+	    display: grid;
+	    grid-template-columns: repeat(3, minmax(0, 1fr));
+	    gap: 25px;
+	}
+
+	.feature-card {
+	    background: white;
+	    padding: 30px;
+	    border-radius: 20px;
+	    box-shadow: 0 5px 20px rgba(30,41,59,0.05);
+	    transition: 0.3s;
+	    min-width: 0;
+	}
+
+	.feature-card:hover {
+	    transform: translateY(-3px);
+	    box-shadow: 0 9px 24px rgba(0,0,0,0.08);
+	}
+
+	.feature-icon {
+	    width: 65px;
+	    height: 65px;
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    background: #EFF6FF;
+	    border-radius: 15px;
+	    font-size: 30px;
+	    margin-bottom: 22px;
+	}
+
+	.feature-card h3 {
+	    color: #1E293B;
+	    font-size: 21px;
+	    margin-bottom: 14px;
+	}
+
+	.feature-card p {
+	    color: #64748B;
+	    font-size: 16px;
+	    line-height: 1.7;
+	    min-height: 55px;
+	    margin-bottom: 22px;
+	}
+
+	.feature-card a {
+	    display: inline-block;
+	    background: #2563EB;
+	    color: white;
+	    text-decoration: none;
+	    padding: 12px 20px;
+	    border-radius: 9px;
+	    font-size: 15px;
+	    font-weight: bold;
+	    transition: 0.3s;
+	}
+
+	.feature-card a:hover {
+	    background: #1D4ED8;
+	}
+
+	/* FOOTER */
+	.footer {
+	    text-align: center;
+	    color: #7B8798;
+	    margin-top: 40px;
+	    padding: 20px;
+	    font-size: 14px;
+	}
+
+	/* URDU DIRECTION */
+	html[dir="rtl"] .sidebar,
+	html[dir="rtl"] .main-content {
+	    text-align: right;
+	}
+
+	html[dir="rtl"] .sidebar a {
+	    direction: rtl;
+	}
+
+	/* RESPONSIVE DESIGN */
+	@media (max-width: 1000px) {
+	    .sidebar {
+	        width: 240px;
+	    }
+
+	    .main-content {
+	        padding: 25px;
+	    }
+
+	    .features {
+	        grid-template-columns: repeat(2, minmax(0, 1fr));
+	    }
+	}
+
+	@media (max-width: 700px) {
+	    .dashboard {
+	        flex-direction: column;
+	    }
+
+	    .sidebar {
+	        width: 100%;
+	        min-height: auto;
+	        padding: 20px;
+	    }
+
+	    .logo {
+	        margin-bottom: 20px;
+	    }
+
+	    .sidebar-heading {
+	        margin: 0 15px 12px;
+	    }
+
+	    .sidebar nav {
+	        display: flex;
+	        flex-wrap: wrap;
+	        gap: 8px;
+	    }
+
+	    .sidebar a {
+	        padding: 12px;
+	        margin: 0;
+	        font-size: 14px;
+	    }
+
+	    .main-content {
+	        padding: 20px 18px;
+	    }
+
+	    .top-header {
+	        flex-direction: column;
+	        align-items: flex-start;
+	    }
+
+	    .top-header h1 {
+	        font-size: 27px;
+	    }
+
+	    .features {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .intro {
+	        padding: 24px;
+	    }
+	} 
+	</style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">MAGNUS</div>
+
+        <div class="sidebar-heading" id="sidebarHeading">
+            MAIN MENU
+        </div>
+
+        <a th:href="@{/}" id="navHome">
+            🏠 Dashboard
+        </a>
+
+        <a th:href="@{/employees}" id="navEmployees">
+            👥 Employees
+        </a>
+
+        <a th:href="@{/more}" class="active" id="navMore">
+            📁 More Options
+        </a>
+
+        <a th:href="@{/settings}" id="navSettings">
+            ⚙ Settings
+        </a>
+
+            <form class="sidebar-logout" th:action="@{/logout}" method="post">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="top-header">
+
+            <div>
+                <h1 id="pageTitle">More Options</h1>
+                <p id="pageSubtitle">
+                    Explore the different features available in the application.
+                </p>
+            </div>
+
+            <div class="welcome">
+                <label for="moreLanguage" id="languageLabel">
+                    Language / భాష
+                </label>
+
+                <select id="moreLanguage">
+                    <option value="English">English</option>
+                    <option value="Telugu">తెలుగు</option>
+                    <option value="Hindi">हिन्दी</option>
+                    <option value="Urdu">اردو</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Introduction -->
+        <section class="intro">
+
+            <h2 id="introTitle">Application Features</h2>
+
+            <p id="introText">
+                This section contains different application features.
+                Choose a feature to explore and use it.
+            </p>
+
+        </section>
+
+        <h2 class="section-title" id="sectionTitle">
+            Available Features
+        </h2>
+
+        <!-- Feature Cards -->
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">📑</div>
+                <h3>Multiple Tabs</h3>
+                <p>View content through different tabs.</p>
+                <a th:href="@{/more/tabs}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Menu</h3>
+                <p>Explore single menus and submenus.</p>
+                <a th:href="@{/more/menu}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Autocomplete</h3>
+                <p>Select values and tags easily.</p>
+                <a th:href="@{/more/autocomplete}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📂</div>
+                <h3>Collapsible Content</h3>
+                <p>Expand and collapse useful information.</p>
+                <a th:href="@{/more/collapsible}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🖼️</div>
+                <h3>Images</h3>
+                <p>View different images.</p>
+                <a th:href="@{/more/images}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎚️</div>
+                <h3>Slider</h3>
+                <p>Change a value using the slider.</p>
+                <a th:href="@{/more/slider}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Tooltips</h3>
+                <p>Hover over elements to view additional information.</p>
+                <a th:href="@{/more/tooltips}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🪟</div>
+                <h3>Popups</h3>
+                <p>Test different popups and alerts.</p>
+                <a th:href="@{/more/popups}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>Links</h3>
+                <p>Explore different web links.</p>
+                <a th:href="@{/more/links}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>CSS Properties</h3>
+                <p>View buttons, labels and other CSS elements.</p>
+                <a th:href="@{/more/css}">Open →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🖥️</div>
+                <h3>iFrames</h3>
+                <p>View embedded content through an iframe.</p>
+                <a th:href="@{/more/iframes}">Open →</a>
+            </div>
+
+        </div>
+
+        <div class="footer" id="footerText">
+            Magnus Employee Management System | All rights reserved.
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+(function () {
+
+    const dictionaries = {
+
+        English: {
+            heading: "MAIN MENU",
+            nav: ["🏠 Dashboard", "👥 Employees", "📁 More Options", "⚙ Settings"],
+            title: "More Options",
+            subtitle: "Explore the different features available in the application.",
+            language: "Language",
+            introTitle: "Application Features",
+            introText: "This section contains different application features. Choose a feature to explore and use it.",
+            section: "Available Features",
+            open: "Open →",
+            cards: [
+                ["Multiple Tabs", "View content through different tabs."],
+                ["Menu", "Explore single menus and submenus."],
+                ["Autocomplete", "Select values and tags easily."],
+                ["Collapsible Content", "Expand and collapse useful information."],
+                ["Images", "View different images."],
+                ["Slider", "Change a value using the slider."],
+                ["Tooltips", "Hover over elements to view additional information."],
+                ["Popups", "Test different popups and alerts."],
+                ["Links", "Explore different web links."],
+                ["CSS Properties", "View buttons, labels and other CSS elements."],
+                ["iFrames", "View embedded content through an iframe."]
+            ],
+            footer: "Magnus Employee Management System | All rights reserved."
+        },
+
+        Telugu: {
+            heading: "ప్రధాన మెనూ",
+            nav: ["🏠 డాష్‌బోర్డ్", "👥 ఉద్యోగులు", "📁 మరిన్ని ఎంపికలు", "⚙ సెట్టింగ్‌లు"],
+            title: "మరిన్ని ఎంపికలు",
+            subtitle: "అప్లికేషన్‌లో అందుబాటులో ఉన్న వివిధ ఫీచర్లను అన్వేషించండి.",
+            language: "భాష",
+            introTitle: "అప్లికేషన్ ఫీచర్లు",
+            introText: "ఈ విభాగంలో వివిధ అప్లికేషన్ ఫీచర్లు అందుబాటులో ఉన్నాయి. మీకు కావలసిన ఫీచర్‌ను ఎంచుకుని ఉపయోగించండి.",
+            section: "అందుబాటులో ఉన్న ఫీచర్లు",
+            open: "తెరవండి →",
+            cards: [
+                ["బహుళ ట్యాబ్‌లు", "వివిధ ట్యాబ్‌ల ద్వారా కంటెంట్‌ను వీక్షించండి."],
+                ["మెనూ", "సింగిల్ మెనూలు మరియు సబ్ మెనూలను అన్వేషించండి."],
+                ["ఆటోకంప్లీట్", "విలువలు మరియు ట్యాగ్‌లను సులభంగా ఎంచుకోండి."],
+                ["కోలాప్సిబుల్ కంటెంట్", "సమాచారాన్ని తెరవండి మరియు మూసివేయండి."],
+                ["చిత్రాలు", "వివిధ చిత్రాలను వీక్షించండి."],
+                ["స్లైడర్", "స్లైడర్‌తో విలువను మార్చండి."],
+                ["టూల్‌టిప్స్", "మౌస్ ఉంచినప్పుడు అదనపు సమాచారాన్ని చూడండి."],
+                ["పాప్‌అప్స్", "వివిధ పాప్‌అప్‌లు మరియు అలర్ట్‌లను పరీక్షించండి."],
+                ["లింకులు", "వివిధ వెబ్ లింకులను అన్వేషించండి."],
+                ["CSS ప్రాపర్టీస్", "బటన్లు, లేబుల్స్ మరియు CSS అంశాలను చూడండి."],
+                ["ఐఫ్రేమ్స్", "ఐఫ్రేమ్ ద్వారా ఇతర కంటెంట్‌ను వీక్షించండి."]
+            ],
+            footer: "మాగ్నస్ ఉద్యోగుల నిర్వహణ వ్యవస్థ | అన్ని హక్కులు ప్రత్యేకించబడ్డాయి."
+        },
+
+        Hindi: {
+            heading: "मुख्य मेन्यू",
+            nav: ["🏠 डैशबोर्ड", "👥 कर्मचारी", "📁 अन्य विकल्प", "⚙ सेटिंग्स"],
+            title: "अन्य विकल्प",
+            subtitle: "एप्लिकेशन में उपलब्ध विभिन्न सुविधाओं को देखें।",
+            language: "भाषा",
+            introTitle: "एप्लिकेशन सुविधाएँ",
+            introText: "इस अनुभाग में विभिन्न सुविधाएँ उपलब्ध हैं। उपयोग करने के लिए कोई सुविधा चुनें।",
+            section: "उपलब्ध सुविधाएँ",
+            open: "खोलें →",
+            cards: [
+                ["मल्टीपल टैब्स", "अलग-अलग टैब में सामग्री देखें।"],
+                ["मेन्यू", "सिंगल मेन्यू और सबमेन्यू देखें।"],
+                ["ऑटोकम्प्लीट", "वैल्यू और टैग आसानी से चुनें।"],
+                ["कोलैप्सिबल कंटेंट", "जानकारी को खोलें और बंद करें।"],
+                ["चित्र", "विभिन्न चित्र देखें।"],
+                ["स्लाइडर", "स्लाइडर से मान बदलें।"],
+                ["टूलटिप्स", "अतिरिक्त जानकारी देखने के लिए माउस रखें।"],
+                ["पॉपअप", "पॉपअप और अलर्ट जांचें।"],
+                ["लिंक", "वेब लिंक देखें।"],
+                ["CSS प्रॉपर्टीज", "बटन, लेबल और CSS तत्व देखें।"],
+                ["iFrames", "iframe के माध्यम से सामग्री देखें।"]
+            ],
+            footer: "मैग्नस कर्मचारी प्रबंधन प्रणाली | सर्वाधिकार सुरक्षित।"
+        },
+
+        Urdu: {
+            heading: "مین مینو",
+            nav: ["🏠 ڈیش بورڈ", "👥 ملازمین", "📁 مزید اختیارات", "⚙ ترتیبات"],
+            title: "مزید اختیارات",
+            subtitle: "ایپلیکیشن میں دستیاب مختلف خصوصیات دیکھیں۔",
+            language: "زبان",
+            introTitle: "ایپلیکیشن کی خصوصیات",
+            introText: "اس حصے میں مختلف خصوصیات دستیاب ہیں۔ استعمال کے لیے اپنی مطلوبہ خصوصیت منتخب کریں۔",
+            section: "دستیاب خصوصیات",
+            open: "کھولیں →",
+            cards: [
+                ["متعدد ٹیبز", "مختلف ٹیبز میں مواد دیکھیں۔"],
+                ["مینو", "سنگل مینو اور ذیلی مینو دیکھیں۔"],
+                ["آٹو کمپلیٹ", "قدریں اور ٹیگز آسانی سے منتخب کریں۔"],
+                ["کولاپس ایبل مواد", "معلومات کھولیں اور بند کریں۔"],
+                ["تصاویر", "مختلف تصاویر دیکھیں۔"],
+                ["سلائیڈر", "سلائیڈر سے قدر تبدیل کریں۔"],
+                ["ٹول ٹپس", "مزید معلومات کے لیے ماؤس رکھیں۔"],
+                ["پاپ اپس", "پاپ اپس اور الرٹس آزمائیں۔"],
+                ["لنکس", "مختلف ویب لنکس دیکھیں۔"],
+                ["CSS خصوصیات", "بٹن، لیبل اور CSS عناصر دیکھیں۔"],
+                ["iFrames", "iframe کے ذریعے مواد دیکھیں۔"]
+            ],
+            footer: "میگنس ملازمین کا نظام | جملہ حقوق محفوظ ہیں۔"
+        }
+
+    };
+
+    function loadLanguage() {
+
+        let settings = {};
+
+        try {
+            settings = JSON.parse(localStorage.getItem("magnusSettings") || "{}");
+        } catch (error) {
+            settings = {};
+        }
+
+        const language = settings.language || "English";
+        const data = dictionaries[language] || dictionaries.English;
+
+        const languageCodes = {
+            English: "en",
+            Telugu: "te",
+            Hindi: "hi",
+            Urdu: "ur"
+        };
+
+        document.documentElement.lang = languageCodes[language] || "en";
+        document.documentElement.dir = language === "Urdu" ? "rtl" : "ltr";
+
+        document.getElementById("sidebarHeading").textContent = data.heading;
+
+        document.getElementById("navHome").textContent = data.nav[0];
+        document.getElementById("navEmployees").textContent = data.nav[1];
+        document.getElementById("navMore").textContent = data.nav[2];
+        document.getElementById("navSettings").textContent = data.nav[3];
+
+        document.getElementById("pageTitle").textContent = data.title;
+        document.getElementById("pageSubtitle").textContent = data.subtitle;
+        document.getElementById("languageLabel").textContent = data.language;
+
+        document.getElementById("introTitle").textContent = data.introTitle;
+        document.getElementById("introText").textContent = data.introText;
+        document.getElementById("sectionTitle").textContent = data.section;
+        document.getElementById("footerText").textContent = data.footer;
+
+        document.querySelectorAll(".feature-card").forEach(function(card, index) {
+
+            if (data.cards[index]) {
+                card.querySelector("h3").textContent = data.cards[index][0];
+                card.querySelector("p").textContent = data.cards[index][1];
+                card.querySelector("a").textContent = data.open;
+            }
+
+        });
+
+        document.getElementById("moreLanguage").value = language;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const languageSelect = document.getElementById("moreLanguage");
+
+        loadLanguage();
+
+        languageSelect.addEventListener("change", function() {
+
+            let settings = {};
+
+            try {
+                settings = JSON.parse(localStorage.getItem("magnusSettings") || "{}");
+            } catch (error) {
+                settings = {};
+            }
+
+            settings.language = this.value;
+
+            localStorage.setItem("magnusSettings", JSON.stringify(settings));
+
+            loadLanguage();
+        });
+
+        window.addEventListener("storage", function(event) {
+            if (event.key === "magnusSettings") {
+                loadLanguage();
+            }
+        });
+
+    });
+
+})();
+</script>
+
+</body>
+</html>

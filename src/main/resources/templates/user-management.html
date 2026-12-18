@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Magnus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6fc;
+            color: #1e293b;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            flex-shrink: 0;
+            padding: 30px 20px;
+            background: #365f87;
+            color: white;
+        }
+
+        .logo {
+            color: white;
+            font-size: 34px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 65px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            color: #d6e2f0;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 25px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 16px 20px;
+            margin: 9px 0;
+            border-radius: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.2s ease;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .top-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .admin-info {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            color: #334155;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+            white-space: nowrap;
+        }
+
+        .content-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            width: 100%;
+        }
+
+        .content-card h2 {
+            color: #1e293b;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #7b8798;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 3px;
+            min-width: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 52px;
+            padding: 12px 16px;
+            border: 1px solid #d6deea;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #929cac;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #263445;
+        }
+
+        .btn-secondary:hover {
+            background: #dbe3ef;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .search-form input {
+            width: 100%;
+            max-width: 350px;
+            height: 48px;
+            padding: 12px 15px;
+            border: 1px solid #d6deea;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            background: white;
+            text-align: left;
+        }
+
+        thead {
+            background: #edf3fb;
+        }
+
+        th {
+            padding: 15px 12px;
+            color: #263c5a;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf4;
+            font-size: 13px;
+            color: #526176;
+        }
+
+        tbody tr:hover {
+            background: #f7faff;
+        }
+
+        .edit {
+            display: inline-block;
+            background: #e8f0ff;
+            color: #2563eb;
+            padding: 7px 11px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .delete {
+            display: inline-block;
+            background: #feecec;
+            color: #dc2626;
+            padding: 7px 11px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .edit:hover {
+            background: #dbeafe;
+        }
+
+        .delete:hover {
+            background: #fecaca;
+        }
+
+        .status {
+            font-weight: 700;
+        }
+
+        .active-status {
+            color: #15803d;
+        }
+
+        .inactive-status {
+            color: #dc2626;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 230px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-form input {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-card {
+                padding: 18px;
+            }
+
+            .top-header h1 {
+                font-size: 25px;
+            }
+
+            .content-card h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">MAGNUS</div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a th:href="@{/}">🏠 Dashboard</a>
+
+            <a th:href="@{/employees}">
+                👥 Employee Management
+            </a>
+
+            <a th:href="@{/more}">
+                📂 More Options
+            </a>
+
+            <a th:href="@{/settings}" class="active">
+                ⚙️ Settings
+            </a>
+
+        </nav>
+
+            <form class="sidebar-logout" th:action="@{/logout}" method="post">
+            <button type="submit">🚪 Logout</button>
+        </form>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="top-header">
+
+            <h1>User Management</h1>
+
+            <div class="admin-info" th:text="'👤 ' + ${currentUserName}">
+                👤 Administrator
+            </div>
+
+        </div>
+
+        <!-- ADD / EDIT USER FORM -->
+        <section class="content-card">
+
+            <h2 th:text="${user.id == null ? 'Add New User' : 'Edit User'}">
+                Add New User
+            </h2>
+
+            <p class="description">
+                Create and manage application users, assign roles
+                and control their account status.
+            </p>
+
+            <div th:if="${message}" class="message"
+                 th:text="${message}">
+            </div>
+
+            <form th:action="@{/settings/users/save}"
+                  th:object="${user}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-grid">
+
+                    <!-- FULL NAME -->
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input type="text"
+                               id="fullName"
+                               th:field="*{fullName}"
+                               placeholder="Enter full name"
+                               maxlength="100"
+                               required>
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('fullName')}"
+                           th:errors="*{fullName}">
+                        </p>
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                               id="email"
+                               th:field="*{email}"
+                               placeholder="Enter email address"
+                               required>
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('email')}"
+                           th:errors="*{email}">
+                        </p>
+
+                    </div>
+
+                    <!-- MOBILE NUMBER -->
+                    <div class="form-group">
+
+                        <label for="mobileNumber">Mobile Number</label>
+
+                        <input type="tel"
+                               id="mobileNumber"
+                               th:field="*{mobileNumber}"
+                               placeholder="Enter 10-digit mobile number"
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               inputmode="numeric"
+                               required>
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('mobileNumber')}"
+                           th:errors="*{mobileNumber}">
+                        </p>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input type="password"
+                               id="password"
+                               th:field="*{password}"
+                               th:placeholder="${user.id == null ? 'Enter password (min 8 characters)' : 'Leave blank to keep current password'}"
+                               placeholder="Enter password (min 8 characters)"
+                               th:required="${user.id == null}"
+                               minlength="8"
+                               autocomplete="new-password">
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('password')}"
+                           th:errors="*{password}">
+                        </p>
+
+                    </div>
+
+                    <!-- ROLE -->
+                    <div class="form-group">
+
+                        <label for="role">Role</label>
+
+                        <select id="role" th:field="*{role}" required>
+
+                            <option value="">Select Role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="User">User</option>
+
+                        </select>
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('role')}"
+                           th:errors="*{role}">
+                        </p>
+
+                    </div>
+
+                    <!-- STATUS -->
+                    <div class="form-group">
+
+                        <label for="status">Status</label>
+
+                        <select id="status" th:field="*{status}" required>
+
+                            <option value="">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+
+                        </select>
+
+                        <p class="error"
+                           th:if="${#fields.hasErrors('status')}"
+                           th:errors="*{status}">
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM BUTTONS -->
+                <div class="buttons">
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            th:text="${user.id == null ? 'Add User' : 'Update User'}">
+                        Add User
+                    </button>
+
+                    <a th:href="@{/settings/users}"
+                       class="btn btn-secondary">
+                        Clear
+                    </a>
+
+                    <a th:href="@{/admin/password-reset}"
+                       class="btn btn-secondary">
+                        🔑 Reset a User's Password
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- REGISTERED USERS -->
+        <section class="content-card">
+
+            <h2>Registered Users</h2>
+
+            <p class="description">
+                View, search, edit and delete registered application users.
+            </p>
+
+            <!-- SEARCH FORM -->
+            <form th:action="@{/settings/users/search}"
+                  method="get"
+                  class="search-form">
+
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Search by name or email">
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a th:href="@{/settings/users}"
+                   class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </form>
+
+            <!-- USERS TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Mobile Number</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="u : ${users}">
+
+                            <td th:text="${u.id}"></td>
+
+                            <td th:text="${u.fullName}"></td>
+
+                            <td th:text="${u.email}"></td>
+
+                            <td th:text="${u.mobileNumber}"></td>
+
+                            <td th:text="${u.role}"></td>
+
+                            <td>
+
+                                <span class="status"
+                                      th:classappend="${u.status == 'Active'} ? ' active-status' : ' inactive-status'"
+                                      th:text="${u.status}">
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a class="edit"
+                                   th:href="@{/settings/users/edit/{id}(id=${u.id})}">
+                                    Edit
+                                </a>
+
+                                <a class="delete"
+                                   th:href="@{/settings/users/delete/{id}(id=${u.id})}"
+                                   onclick="return confirm('Are you sure you want to delete this user?')">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(users)}">
+
+                            <td colspan="7"
+                                style="text-align:center; padding:25px;">
+                                No users available yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

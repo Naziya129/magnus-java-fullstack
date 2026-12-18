@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CSS Properties - Magnus</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 30px 5%;
+        }
+
+        h1 {
+            color: #194d40;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+        }
+
+        .demo-link {
+            color: #194d40;
+            font-size: 20px;
+            margin-right: 25px;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 5px;
+            color: white;
+            margin: 8px;
+        }
+
+        .success { background: #198754; }
+        .warning { background: #e0a800; }
+        .danger { background: #dc3545; }
+
+        button {
+            background: #194d40;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            margin: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #26745e;
+        }
+
+        .alert {
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+
+        .alert-success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .progress {
+            background: #ddd;
+            height: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            background: #198754;
+            height: 100%;
+            color: white;
+            text-align: center;
+            line-height: 25px;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<h1>CSS Properties</h1>
+<p>Explore different CSS components and styles.</p>
+
+<div class="section">
+    <h2>Links</h2>
+    <a class="demo-link" href="/">Home</a>
+    <a class="demo-link" href="/employees">Employee</a>
+    <a class="demo-link" href="/more">More</a>
+</div>
+
+<div class="section">
+    <h2>Labels</h2>
+    <span class="label success">Success</span>
+    <span class="label warning">Warning</span>
+    <span class="label danger">Danger</span>
+</div>
+
+<div class="section">
+    <h2>Buttons</h2>
+    <button onclick="alert('Primary Button Clicked')">
+        Primary Button
+    </button>
+
+    <button onclick="alert('Success Button Clicked')">
+        Success Button
+    </button>
+
+    <button onclick="alert('Danger Button Clicked')">
+        Danger Button
+    </button>
+</div>
+
+<div class="section">
+    <h2>Alerts</h2>
+
+    <div class="alert alert-success">
+        Success! Your operation completed.
+    </div>
+
+    <div class="alert alert-warning">
+        Warning! Please check your information.
+    </div>
+
+    <div class="alert alert-danger">
+        Error! Something went wrong.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Progress Bars</h2>
+
+    <p>25% Completed</p>
+    <div class="progress">
+        <div class="progress-bar" style="width:25%">25%</div>
+    </div>
+
+    <p>50% Completed</p>
+    <div class="progress">
+        <div class="progress-bar" style="width:50%">50%</div>
+    </div>
+
+    <p>75% Completed</p>
+    <div class="progress">
+        <div class="progress-bar" style="width:75%">75%</div>
+    </div>
+
+    <p>100% Completed</p>
+    <div class="progress">
+        <div class="progress-bar" style="width:100%">100%</div>
+    </div>
+</div>
+
+<p><a href="/more">Back to More Options</a></p>
+
+</body>
+</html>

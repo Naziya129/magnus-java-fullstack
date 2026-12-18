@@ -1,0 +1,32 @@
+FIXING "org.springframework.security ... cannot be resolved" IN ECLIPSE
+=======================================================================
+This error means Eclipse did not download the Spring Security jars
+(it is NOT a code error). Do these steps in order:
+
+1. Make sure you have internet, then close Eclipse.
+
+2. Delete the broken download cache for Spring Security:
+     Windows:  C:\Users\<YourName>\.m2\repository\org\springframework\security
+   (delete the whole "security" folder; also delete any file ending
+    in ".lastUpdated" inside C:\Users\<YourName>\.m2\repository)
+
+3. Use ONE copy of the project only. In Package Explorer, if you see
+   two projects (e.g. "magnus" and "magnus (in magnus-j)"), right-click
+   the old one > Delete (do NOT tick "delete contents").
+   Then File > Import > Maven > Existing Maven Projects and select the
+   folder that directly contains pom.xml.
+
+4. Right-click project > Maven > Update Project...
+   tick "Force Update of Snapshots/Releases" > OK.
+   Wait until the bottom-right progress bar finishes.
+
+5. Project > Clean... > Clean all projects.
+
+6. Check Window > Preferences > Java > Installed JREs: use JDK 17 or newer
+   (a JDK, not only a JRE).
+
+7. Run MagnusApplication.java as "Spring Boot App" (or "Java Application").
+
+If errors remain, open the "Maven Dependencies" node under the project:
+it must contain spring-security-core, spring-security-web,
+spring-security-config and spring-security-crypto jars.

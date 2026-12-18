@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnus - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #F3F5FB;
+            color: #1E293B;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: #355C8A;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 65px;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .menu-heading {
+            font-size: 14px;
+            font-weight: bold;
+            color: #DCE8F7;
+            margin: 0 15px 25px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 17px 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            line-height: 1.4;
+            font-weight: normal;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563EB;
+            color: white;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px 40px;
+            min-width: 0;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 34px;
+            color: #1E293B;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #7B8798;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            color: #355C8A;
+            font-weight: bold;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: #DC2626;
+            color: white;
+            border: none;
+            padding: 16px 22px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #B91C1C;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 25px;
+            margin-bottom: 22px;
+            color: #1E293B;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(30, 41, 59, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 25px rgba(30, 41, 59, 0.09);
+        }
+
+        .card h2 {
+            font-size: 23px;
+            color: #355C8A;
+            margin-bottom: 18px;
+        }
+
+        .card p {
+            color: #64748B;
+            line-height: 1.6;
+            font-size: 15px;
+            min-height: 48px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #2563EB;
+            color: white;
+            padding: 13px 20px;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-top: 22px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 10px 10px;
+            margin-top: 35px;
+            color: #7B8798;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main-content {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .menu-heading {
+                margin-bottom: 12px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .main-content {
+                padding: 20px 18px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo" id="appTitle">MAGNUS</div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a th:href="@{/}" class="active">
+                <span class="menu-icon">🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a th:href="@{/employees}">
+                <span class="menu-icon">👥</span>
+                <span data-i18n="employees">Employees</span>
+            </a>
+
+            <a th:href="@{/more}">
+                <span class="menu-icon">📁</span>
+                <span data-i18n="more">More Options</span>
+            </a>
+
+            <a th:href="@{/settings}">
+                <span class="menu-icon">⚙️</span>
+                <span data-i18n="settings">Settings</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="top-header">
+
+            <div class="welcome">
+
+                <h1 data-i18n="welcome">
+                    Welcome to Magnus Application
+                </h1>
+
+                <p data-i18n="welcomeText">
+                    Manage your employees and explore application features.
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <div class="welcome-box" data-i18n="welcomeShort">
+                    Welcome to Magnus
+                </div>
+
+                <!-- Spring Security Logout -->
+                <form class="logout-form"
+                      th:action="@{/logout}"
+                      method="post">
+
+                    <button type="submit"
+                            class="logout-button"
+                            data-i18n="logout">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <h2 class="section-title" data-i18n="dashboard">
+            Dashboard
+        </h2>
+
+        <div class="dashboard">
+
+            <!-- Employee Card -->
+            <div class="card">
+
+                <h2 data-i18n="employee">Employee</h2>
+
+                <p data-i18n="employeeText">
+                    Create, search, edit and delete employee records.
+                </p>
+
+                <a th:href="@{/employees}" data-i18n="manageEmployees">
+                    Manage Employees
+                </a>
+
+            </div>
+
+            <!-- More Options Card -->
+            <div class="card">
+
+                <h2 data-i18n="more">More Options</h2>
+
+                <p data-i18n="moreText">
+                    Explore different application components and features.
+                </p>
+
+                <a th:href="@{/more}" data-i18n="exploreMore">
+                    Explore More
+                </a>
+
+            </div>
+
+            <!-- Settings Card -->
+            <div class="card">
+
+                <h2 data-i18n="settings">Settings</h2>
+
+                <p data-i18n="settingsText">
+                    Manage application settings and preferences.
+                </p>
+
+                <a th:href="@{/settings}" data-i18n="openSettings">
+                    Open Settings
+                </a>
+
+            </div>
+
+        </div>
+
+        <footer>
+            <p data-i18n="footer">
+                Magnus Employee Management System
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+    const translations = {
+
+        English: {
+            welcome: "Welcome to Magnus Application",
+            welcomeShort: "Welcome to Magnus",
+            welcomeText: "Manage your employees and explore application features.",
+            dashboard: "Dashboard",
+            employees: "Employees",
+            employee: "Employee",
+            employeeText: "Create, search, edit and delete employee records.",
+            manageEmployees: "Manage Employees",
+            more: "More Options",
+            moreText: "Explore different application components and features.",
+            exploreMore: "Explore More",
+            settings: "Settings",
+            settingsText: "Manage application settings and preferences.",
+            openSettings: "Open Settings",
+            logout: "Logout",
+            footer: "Magnus Employee Management System"
+        },
+
+        Hindi: {
+            welcome: "मैग्नस एप्लिकेशन में आपका स्वागत है",
+            welcomeShort: "मैग्नस में आपका स्वागत है",
+            welcomeText: "अपने कर्मचारियों का प्रबंधन करें और एप्लिकेशन की सुविधाओं को देखें।",
+            dashboard: "डैशबोर्ड",
+            employees: "कर्मचारी",
+            employee: "कर्मचारी",
+            employeeText: "कर्मचारी रिकॉर्ड जोड़ें, खोजें, संपादित करें और हटाएं।",
+            manageEmployees: "कर्मचारियों का प्रबंधन करें",
+            more: "अन्य विकल्प",
+            moreText: "एप्लिकेशन की अन्य सुविधाओं को देखें।",
+            exploreMore: "और देखें",
+            settings: "सेटिंग्स",
+            settingsText: "एप्लिकेशन की सेटिंग्स और प्राथमिकताओं का प्रबंधन करें।",
+            openSettings: "सेटिंग्स खोलें",
+            logout: "लॉग आउट",
+            footer: "मैग्नस कर्मचारी प्रबंधन प्रणाली"
+        },
+
+        Telugu: {
+            welcome: "మాగ్నస్ అప్లికేషన్‌కు స్వాగతం",
+            welcomeShort: "మాగ్నస్‌కు స్వాగతం",
+            welcomeText: "మీ ఉద్యోగులను నిర్వహించండి మరియు అప్లికేషన్ ఫీచర్లను అన్వేషించండి.",
+            dashboard: "డాష్‌బోర్డ్",
+            employees: "ఉద్యోగులు",
+            employee: "ఉద్యోగి",
+            employeeText: "ఉద్యోగి వివరాలను జోడించండి, వెతకండి, సవరించండి మరియు తొలగించండి.",
+            manageEmployees: "ఉద్యోగులను నిర్వహించండి",
+            more: "మరిన్ని ఎంపికలు",
+            moreText: "అప్లికేషన్‌లోని ఇతర ఫీచర్లను అన్వేషించండి.",
+            exploreMore: "మరిన్ని చూడండి",
+            settings: "సెట్టింగ్‌లు",
+            settingsText: "అప్లికేషన్ సెట్టింగ్‌లు మరియు ప్రాధాన్యతలను నిర్వహించండి.",
+            openSettings: "సెట్టింగ్‌లను తెరవండి",
+            logout: "లాగ్ అవుట్",
+            footer: "మాగ్నస్ ఉద్యోగుల నిర్వహణ వ్యవస్థ"
+        },
+
+        Urdu: {
+            welcome: "میگنس ایپلیکیشن میں خوش آمدید",
+            welcomeShort: "میگنس میں خوش آمدید",
+            welcomeText: "اپنے ملازمین کا انتظام کریں اور ایپلیکیشن کی خصوصیات دیکھیں۔",
+            dashboard: "ڈیش بورڈ",
+            employees: "ملازمین",
+            employee: "ملازم",
+            employeeText: "ملازمین کا ریکارڈ شامل کریں، تلاش کریں، تبدیل کریں اور حذف کریں۔",
+            manageEmployees: "ملازمین کا انتظام کریں",
+            more: "مزید اختیارات",
+            moreText: "ایپلیکیشن کی مزید خصوصیات دیکھیں۔",
+            exploreMore: "مزید دیکھیں",
+            settings: "ترتیبات",
+            settingsText: "ایپلیکیشن کی ترتیبات اور ترجیحات کا انتظام کریں۔",
+            openSettings: "ترتیبات کھولیں",
+            logout: "لاگ آؤٹ",
+            footer: "میگنس ملازمین کے انتظام کا نظام"
+        }
+
+    };
+
+    function applyLanguage() {
+
+        const savedSettings = localStorage.getItem("magnusSettings");
+
+        let settings = {};
+
+        try {
+            settings = savedSettings ? JSON.parse(savedSettings) : {};
+        } catch (error) {
+            settings = {};
+        }
+
+        const language = settings.language || "English";
+
+        const selectedTranslations =
+            translations[language] || translations.English;
+
+        document.documentElement.lang =
+            language === "Hindi" ? "hi" :
+            language === "Telugu" ? "te" :
+            language === "Urdu" ? "ur" : "en";
+
+        document.documentElement.dir =
+            language === "Urdu" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+
+            const key = element.getAttribute("data-i18n");
+
+            if (selectedTranslations[key]) {
+                element.textContent = selectedTranslations[key];
+            }
+
+        });
+
+        document.getElementById("appTitle").textContent =
+            (settings.appName || "Magnus").toUpperCase();
+
+    }
+
+    window.addEventListener("storage", function(event) {
+
+        if (event.key === "magnusSettings") {
+            applyLanguage();
+        }
+
+    });
+
+    document.addEventListener("DOMContentLoaded", applyLanguage);
+
+</script>
+
+</body>
+</html>

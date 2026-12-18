@@ -1,0 +1,60 @@
+/* =====================================================
+   MAGNUS - COMMON TYPOGRAPHY & SHARED PARTS
+   Linked LAST on every page so all pages use the same
+   font family and the same sizes. Layout stays in each page.
+   ===================================================== */
+
+:root {
+    --magnus-font: Arial, Helvetica, sans-serif;
+}
+
+/* One font everywhere (inputs/buttons included) */
+*, *::before, *::after {
+    font-family: var(--magnus-font) !important;
+}
+
+body {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Sidebar */
+.sidebar .logo      { font-size: 34px !important; font-weight: 700 !important; }
+.sidebar h3,
+.sidebar .menu-heading,
+.sidebar .menu-title,
+.sidebar .sidebar-heading { font-size: 14px !important; }
+.sidebar a          { font-size: 15px !important; }
+
+/* Page titles inside the application */
+.main-content h1, .main h1, .top-header h1, .topbar h1 { font-size: 34px !important; }
+
+/* Forms */
+label                          { font-size: 15px !important; }
+input, select, textarea        { font-size: 15px !important; }
+button:not(.show-password),
+.btn, .save-btn, .cancel-btn   { font-size: 15px !important; }
+
+/* Tables and messages */
+th, td                         { font-size: 14px !important; }
+.message, .success-message, .error-message, .alert { font-size: 14px !important; }
+.footer                        { font-size: 13px !important; }
+
+/* Logout button shown at the bottom of every sidebar */
+.sidebar-logout        { margin: 25px 12px 0; }
+.sidebar-logout button {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+.sidebar-logout button:hover { background: #b91c1c; }
+
+@media (max-width: 768px) {
+    .main-content h1, .main h1, .top-header h1, .topbar h1 { font-size: 26px !important; }
+}

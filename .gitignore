@@ -1,0 +1,48 @@
+
+# Maven build files
+target/
+build/
+.mvn/wrapper/maven-wrapper.jar
+
+# Keep source folders
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.apt_generated/
+.factorypath
+
+# IntelliJ
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+# OS files
+.DS_Store
+Thumbs.db

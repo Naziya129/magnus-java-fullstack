@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Tabs - Magnus</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tab-buttons button {
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            background-color: #eee;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .tab-buttons button.active {
+            background-color: #174638;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 650px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Multiple Tabs</h1>
+    <p>Explore the different learning topics.</p>
+
+    <div class="tab-buttons">
+        <button class="active" onclick="openTab(event, 'plan')">
+            Plan to Succeed
+        </button>
+
+        <button onclick="openTab(event, 'unlearning')">
+            UnLearning
+        </button>
+
+        <button onclick="openTab(event, 'ways')">
+            Ways of Unlearning
+        </button>
+    </div>
+
+    <div id="plan" class="tab-content active">
+        <h2>Plan to Succeed</h2>
+        <p>Success starts with a clear goal and a proper plan.</p>
+        <p>Stay focused, work consistently and track your progress.</p>
+    </div>
+
+    <div id="unlearning" class="tab-content">
+        <h2>UnLearning</h2>
+        <p>UnLearning means letting go of old habits and outdated ideas.</p>
+        <p>Be open to learning new things and improving yourself.</p>
+    </div>
+
+    <div id="ways" class="tab-content">
+        <h2>Ways of Unlearning</h2>
+        <p>Question your assumptions and explore different perspectives.</p>
+        <p>Accept feedback, experiment and keep learning.</p>
+    </div>
+
+    <br>
+    <a href="/more">Back to More Options</a>
+
+    <script>
+        function openTab(event, tabId) {
+
+            const contents = document.querySelectorAll(".tab-content");
+            const buttons = document.querySelectorAll(".tab-buttons button");
+
+            contents.forEach(function(content) {
+                content.classList.remove("active");
+            });
+
+            buttons.forEach(function(button) {
+                button.classList.remove("active");
+            });
+
+            document.getElementById(tabId).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Links - Magnus</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 30px 5%;
+        }
+
+        h1 {
+            color: #194d40;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+        }
+
+        a {
+            color: #194d40;
+            font-size: 18px;
+            display: inline-block;
+            margin: 12px 20px 12px 0;
+        }
+
+        a:hover {
+            color: #26966e;
+        }
+
+        .button-link {
+            background: #194d40;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .button-link:hover {
+            background: #26745e;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Links</h1>
+    <p>Explore different types of links.</p>
+
+    <div class="section">
+        <h2>Basic Links</h2>
+
+        <a href="https://www.google.com" target="_blank">
+            Google
+        </a>
+
+        <a href="https://www.youtube.com" target="_blank">
+            YouTube
+        </a>
+
+        <a href="https://www.github.com" target="_blank">
+            GitHub
+        </a>
+    </div>
+
+    <div class="section">
+        <h2>Internal Links</h2>
+
+        <a href="/">Home</a>
+
+        <a href="/employees">Employee Management</a>
+
+        <a href="/more">More Options</a>
+    </div>
+
+    <div class="section">
+        <h2>Button Links</h2>
+
+        <a href="https://www.google.com"
+           target="_blank"
+           class="button-link">
+            Open Google
+        </a>
+
+        <a href="https://www.github.com"
+           target="_blank"
+           class="button-link">
+            Open GitHub
+        </a>
+    </div>
+
+    <p>
+        <a href="/more">Back to More Options</a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Form - Magnus</title>
+
+    <link rel="stylesheet" th:href="@{/css/magnus-theme.css}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+        }
+
+        .form-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form-top a,
+        .cancel-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .required-note {
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            min-width: 0;
+        }
+
+        .form-group > label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #44546a;
+        }
+
+        .form-group input:not([type="checkbox"]):not([type="radio"]),
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .choice-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+            align-items: center;
+        }
+
+        .choice-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .choice-group input {
+            width: auto;
+            accent-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .cancel-link:hover,
+        .form-top a:hover {
+            text-decoration: underline;
+        }
+
+        #otherCityBox {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .form-container {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-top {
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-top">
+        <a th:href="@{/employees}" data-i18n="back">
+            ← Back to Employees
+        </a>
+
+        <a th:href="@{/settings}" data-i18n="settings">
+            Settings
+        </a>
+    </div>
+
+    <h1 id="formHeading"
+        th:text="${employee.id == null ? 'Add New Employee' : 'Edit Employee'}">
+        Add New Employee
+    </h1>
+
+    <p class="required-note" data-i18n="requiredNote">
+        Fields marked with * are required.
+    </p>
+
+    <form th:action="@{/employees/save}"
+          th:object="${employee}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-grid">
+
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstName" data-i18n="firstName">
+                    First Name *
+                </label>
+
+                <input type="text"
+                       id="firstName"
+                       th:field="*{firstName}"
+                       maxlength="50"
+                       required>
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('firstName')}"
+                   th:errors="*{firstName}"></p>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastName" data-i18n="lastName">
+                    Last Name *
+                </label>
+
+                <input type="text"
+                       id="lastName"
+                       th:field="*{lastName}"
+                       maxlength="50"
+                       required>
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('lastName')}"
+                   th:errors="*{lastName}"></p>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email" data-i18n="email">
+                    Email *
+                </label>
+
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       required>
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"></p>
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group">
+                <label for="mobileNumber" data-i18n="mobile">
+                    Mobile Number *
+                </label>
+
+                <input type="text"
+                       id="mobileNumber"
+                       th:field="*{mobileNumber}"
+                       maxlength="10"
+                       minlength="10"
+                       inputmode="numeric"
+                       pattern="[6-9][0-9]{9}"
+                       required>
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('mobileNumber')}"
+                   th:errors="*{mobileNumber}"></p>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label for="dateOfBirth" data-i18n="dob">
+                    Date of Birth
+                </label>
+
+                <input type="date"
+                       id="dateOfBirth"
+                       th:field="*{dateOfBirth}">
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label data-i18n="gender">Gender</label>
+
+                <div class="choice-group">
+                    <label>
+                        <input type="radio"
+                               th:field="*{gender}"
+                               value="Male">
+                        <span data-i18n="male">Male</span>
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{gender}"
+                               value="Female">
+                        <span data-i18n="female">Female</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group full-width">
+                <label for="address" data-i18n="address">
+                    Address
+                </label>
+
+                <textarea id="address"
+                          th:field="*{address}"></textarea>
+            </div>
+
+            <!-- Country -->
+            <div class="form-group">
+                <label for="country" data-i18n="country">
+                    Country *
+                </label>
+
+                <select id="country"
+                        th:field="*{country}"
+                        required>
+
+                    <option value="" data-i18n="selectCountry">
+                        Select Country
+                    </option>
+
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+
+                </select>
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('country')}"
+                   th:errors="*{country}"></p>
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+                <label for="citySelect" data-i18n="city">
+                    City
+                </label>
+
+                <select id="citySelect"
+                        name="city"
+                        th:attr="data-current-city=${employee.city}">
+
+                    <option value="" data-i18n="selectCity">
+                        Select City
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Other City -->
+            <div class="form-group full-width">
+
+                <label class="choice-group">
+                    <input type="checkbox"
+                           id="otherCity"
+                           th:field="*{otherCity}">
+
+                    <span data-i18n="otherCity">Other City</span>
+                </label>
+
+                <div id="otherCityBox" style="display:none;">
+
+                    <label for="otherCityName" data-i18n="enterCity">
+                        Enter Other City
+                    </label>
+
+                    <input type="text"
+                           id="otherCityName"
+                           name="city"
+                           th:value="${employee.otherCity ? employee.city : ''}"
+                           disabled>
+                </div>
+
+            </div>
+
+            <!-- Skills -->
+            <div class="form-group full-width">
+
+                <label data-i18n="skills">Skills</label>
+
+                <div class="choice-group">
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="AWS"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'AWS')}">
+                        AWS
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="QA-Automation"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'QA-Automation')}">
+                        QA-Automation
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="DevOps"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'DevOps')}">
+                        DevOps
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="WebServices"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'WebServices')}">
+                        WebServices
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="Full Stack Developer"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'Full Stack Developer')}">
+                        Full Stack Developer
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               name="skills"
+                               value="Middleware"
+                               th:checked="${employee.skills != null and #strings.contains(employee.skills, 'Middleware')}">
+                        Middleware
+                    </label>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="submitButton"
+                    th:text="${employee.id == null ? 'Save Employee' : 'Update Employee'}">
+                Save Employee
+            </button>
+
+            <a th:href="@{/employees}"
+               class="cancel-link"
+               data-i18n="cancel">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
+<script>
+
+    // Country-wise city data
+    const countryCities = {
+        India: [
+            "Hyderabad",
+            "Mumbai",
+            "Delhi",
+            "Bangalore",
+            "Chennai",
+            "Pune"
+        ],
+
+        USA: [
+            "New York",
+            "Los Angeles",
+            "Chicago",
+            "Houston",
+            "San Francisco",
+            "Seattle"
+        ],
+
+        UK: [
+            "London",
+            "Manchester",
+            "Birmingham",
+            "Liverpool",
+            "Leeds",
+            "Glasgow"
+        ],
+
+        Canada: [
+            "Toronto",
+            "Vancouver",
+            "Montreal",
+            "Calgary",
+            "Ottawa",
+            "Edmonton"
+        ],
+
+        Australia: [
+            "Sydney",
+            "Melbourne",
+            "Brisbane",
+            "Perth",
+            "Adelaide",
+            "Canberra"
+        ]
+    };
+
+    const countrySelect = document.getElementById("country");
+    const citySelect = document.getElementById("citySelect");
+
+    // Load cities according to selected country
+    function updateCities(selectedCity = "") {
+
+        const selectedCountry = countrySelect.value;
+        const cities = countryCities[selectedCountry] || [];
+
+        citySelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Select City";
+
+        citySelect.appendChild(defaultOption);
+
+        cities.forEach(city => {
+
+            const option = document.createElement("option");
+
+            option.value = city;
+            option.textContent = city;
+
+            if (city === selectedCity) {
+                option.selected = true;
+            }
+
+            citySelect.appendChild(option);
+        });
+
+        // Preserve an existing city that is not in the predefined list
+        if (selectedCity && !cities.includes(selectedCity)) {
+
+            const customOption = document.createElement("option");
+
+            customOption.value = selectedCity;
+            customOption.textContent = selectedCity;
+            customOption.selected = true;
+
+            citySelect.appendChild(customOption);
+        }
+    }
+
+    // Preserve city while editing an employee
+    const savedCity = citySelect.dataset.currentCity || "";
+
+    updateCities(savedCity);
+
+    // Update cities whenever country changes
+    countrySelect.addEventListener("change", function () {
+        updateCities("");
+    });
+
+
+    // Other City functionality
+    const otherCityCheckbox = document.getElementById("otherCity");
+    const otherCityBox = document.getElementById("otherCityBox");
+    const otherCityName = document.getElementById("otherCityName");
+
+    function toggleOtherCity() {
+
+        if (otherCityCheckbox.checked) {
+
+            otherCityBox.style.display = "block";
+
+            citySelect.disabled = true;
+            otherCityName.disabled = false;
+            otherCityName.required = true;
+
+        } else {
+
+            otherCityBox.style.display = "none";
+
+            citySelect.disabled = false;
+            otherCityName.disabled = true;
+            otherCityName.required = false;
+            otherCityName.value = "";
+        }
+    }
+
+    otherCityCheckbox.addEventListener("change", toggleOtherCity);
+
+    toggleOtherCity();
+
+
+    // Language translations
+    const translations = {
+
+        English: {
+            back: "← Back to Employees",
+            settings: "Settings",
+            requiredNote: "Fields marked with * are required.",
+            addTitle: "Add New Employee",
+            editTitle: "Edit Employee",
+            firstName: "First Name *",
+            lastName: "Last Name *",
+            email: "Email *",
+            mobile: "Mobile Number *",
+            dob: "Date of Birth",
+            gender: "Gender",
+            male: "Male",
+            female: "Female",
+            address: "Address",
+            country: "Country *",
+            selectCountry: "Select Country",
+            city: "City",
+            selectCity: "Select City",
+            otherCity: "Other City",
+            enterCity: "Enter Other City",
+            skills: "Skills",
+            save: "Save Employee",
+            update: "Update Employee",
+            cancel: "Cancel"
+        },
+
+        Hindi: {
+            back: "← कर्मचारियों पर वापस जाएं",
+            settings: "सेटिंग्स",
+            requiredNote: "* वाले फ़ील्ड भरना आवश्यक है।",
+            addTitle: "नया कर्मचारी जोड़ें",
+            editTitle: "कर्मचारी संपादित करें",
+            firstName: "पहला नाम *",
+            lastName: "अंतिम नाम *",
+            email: "ईमेल *",
+            mobile: "मोबाइल नंबर *",
+            dob: "जन्म तिथि",
+            gender: "लिंग",
+            male: "पुरुष",
+            female: "महिला",
+            address: "पता",
+            country: "देश *",
+            selectCountry: "देश चुनें",
+            city: "शहर",
+            selectCity: "शहर चुनें",
+            otherCity: "अन्य शहर",
+            enterCity: "अन्य शहर दर्ज करें",
+            skills: "कौशल",
+            save: "कर्मचारी सेव करें",
+            update: "कर्मचारी अपडेट करें",
+            cancel: "रद्द करें"
+        },
+
+        Telugu: {
+            back: "← ఉద్యోగుల వద్దకు తిరిగి వెళ్ళండి",
+            settings: "సెట్టింగులు",
+            requiredNote: "* గుర్తు ఉన్న వివరాలు తప్పనిసరిగా నమోదు చేయాలి.",
+            addTitle: "కొత్త ఉద్యోగిని జోడించండి",
+            editTitle: "ఉద్యోగి వివరాలను మార్చండి",
+            firstName: "మొదటి పేరు *",
+            lastName: "చివరి పేరు *",
+            email: "ఈమెయిల్ *",
+            mobile: "మొబైల్ నంబర్ *",
+            dob: "పుట్టిన తేదీ",
+            gender: "లింగం",
+            male: "పురుషుడు",
+            female: "స్త్రీ",
+            address: "చిరునామా",
+            country: "దేశం *",
+            selectCountry: "దేశాన్ని ఎంచుకోండి",
+            city: "నగరం",
+            selectCity: "నగరాన్ని ఎంచుకోండి",
+            otherCity: "ఇతర నగరం",
+            enterCity: "ఇతర నగరాన్ని నమోదు చేయండి",
+            skills: "నైపుణ్యాలు",
+            save: "ఉద్యోగిని సేవ్ చేయండి",
+            update: "ఉద్యోగి వివరాలను అప్‌డేట్ చేయండి",
+            cancel: "రద్దు చేయండి"
+        },
+
+        Urdu: {
+            back: "← ملازمین پر واپس جائیں",
+            settings: "ترتیبات",
+            requiredNote: "* والے خانے بھرنا ضروری ہے۔",
+            addTitle: "نیا ملازم شامل کریں",
+            editTitle: "ملازم کی تفصیلات تبدیل کریں",
+            firstName: "پہلا نام *",
+            lastName: "آخری نام *",
+            email: "ای میل *",
+            mobile: "موبائل نمبر *",
+            dob: "تاریخ پیدائش",
+            gender: "صنف",
+            male: "مرد",
+            female: "عورت",
+            address: "پتہ",
+            country: "ملک *",
+            selectCountry: "ملک منتخب کریں",
+            city: "شہر",
+            selectCity: "شہر منتخب کریں",
+            otherCity: "دوسرا شہر",
+            enterCity: "دوسرے شہر کا نام درج کریں",
+            skills: "مہارتیں",
+            save: "ملازم محفوظ کریں",
+            update: "ملازم کی تفصیلات اپ ڈیٹ کریں",
+            cancel: "منسوخ کریں"
+        }
+    };
+
+
+    // Apply selected language from Settings
+    function applyLanguage() {
+
+        const savedSettings = localStorage.getItem("magnusSettings");
+
+        let language = "English";
+
+        if (savedSettings) {
+            try {
+                const settings = JSON.parse(savedSettings);
+                language = settings.language || "English";
+            } catch (error) {
+                console.error("Could not read saved language settings.", error);
+            }
+        }
+
+        const words = translations[language] || translations.English;
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+
+            const key = element.getAttribute("data-i18n");
+
+            if (words[key]) {
+                element.textContent = words[key];
+            }
+        });
+
+        const employeeId = document.querySelector('input[name="id"]')?.value;
+
+        document.getElementById("formHeading").textContent =
+            employeeId ? words.editTitle : words.addTitle;
+
+        document.getElementById("submitButton").textContent =
+            employeeId ? words.update : words.save;
+
+        document.documentElement.lang =
+            language === "Hindi" ? "hi" :
+            language === "Telugu" ? "te" :
+            language === "Urdu" ? "ur" : "en";
+
+        document.documentElement.dir =
+            language === "Urdu" ? "rtl" : "ltr";
+    }
+
+    applyLanguage();
+
+</script>
+
+</body>
+</html>

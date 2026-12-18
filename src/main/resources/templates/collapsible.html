@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Magnus - Collapsible Content</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        h1 {
+            color: #174b3e;
+        }
+
+        .section {
+            max-width: 850px;
+            margin: 30px 0;
+        }
+
+        .collapse-button {
+            width: 100%;
+            padding: 16px;
+            text-align: left;
+            font-size: 18px;
+            background: #174b3e;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background: #f8f8f8;
+            font-size: 16px;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/magnus-common.css}">
+</head>
+
+<body>
+
+    <h1>Collapsible Content</h1>
+    <p>Explore Single Collapse and Multiple Collapse.</p>
+
+    <!-- Single Collapse -->
+    <div class="section">
+        <h2>Single Collapse</h2>
+
+        <button class="collapse-button" onclick="toggleSingle()">
+            Click to Expand / Collapse
+        </button>
+
+        <div class="content" id="singleContent">
+            <h3>Welcome to Magnus</h3>
+            <p>This is the single collapsible content section.</p>
+            <p>You can open and close this section by clicking the button.</p>
+        </div>
+    </div>
+
+    <!-- Multiple Collapse -->
+    <div class="section">
+        <h2>Multiple Collapse</h2>
+
+        <button class="collapse-button" onclick="toggleMultiple('content1')">
+            Section One
+        </button>
+
+        <div class="content" id="content1">
+            <h3>Employee</h3>
+            <p>Create, search, edit and delete employee records.</p>
+        </div>
+
+        <button class="collapse-button" onclick="toggleMultiple('content2')">
+            Section Two
+        </button>
+
+        <div class="content" id="content2">
+            <h3>More Options</h3>
+            <p>Explore different application features and components.</p>
+        </div>
+
+        <button class="collapse-button" onclick="toggleMultiple('content3')">
+            Section Three
+        </button>
+
+        <div class="content" id="content3">
+            <h3>Settings</h3>
+            <p>Manage application settings and preferences.</p>
+        </div>
+    </div>
+
+    <br>
+    <a href="/more">Back to More Options</a>
+
+    <script>
+        function toggleSingle() {
+            const content = document.getElementById("singleContent");
+
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+
+        function toggleMultiple(id) {
+            const content = document.getElementById(id);
+
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
